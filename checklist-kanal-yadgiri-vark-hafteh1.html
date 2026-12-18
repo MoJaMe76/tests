@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>چک‌لیست کانال ترجیحی یادگیری (وارک ساده) | هفته اول دوره نقشه راه کشف استعداد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e6f78;
+      --primary-dark: #145158;
+      --primary-light: #e8f5f6;
+      --accent: #f29f05;
+      --accent-dark: #d48800;
+      --accent-light: #fff7e6;
+      --purple: #6b5b95;
+      --purple-light: #f3f0fa;
+      --success: #2a9d63;
+      --success-light: #eaf8f0;
+      --danger: #d14343;
+      --danger-light: #fff3f3;
+      --bg: #f5f9fa;
+      --card: #ffffff;
+      --text: #1f2d3d;
+      --muted: #5a6d7c;
+      --border: #dfe9ec;
+      --radius: 20px;
+      --shadow: 0 12px 34px rgba(20, 62, 74, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(155deg, #ebf5f6 0%, #f8fbfc 52%, #fff8eb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+      line-height: 1.85;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 26px 24px 22px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .top-banner p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .content {
+        padding: 18px 16px 22px;
+      }
+      .top-banner {
+        padding: 22px 16px 18px;
+      }
+      .top-banner h1 {
+        font-size: 1.24rem;
+      }
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+    }
+
+    .info-box.warm {
+      background: var(--accent-light);
+      border-right-color: var(--accent);
+    }
+
+    .info-box h2 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .info-box.warm h2 {
+      color: #9e6300;
+    }
+
+    .guide-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-right: 22px;
+      margin-bottom: 7px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-list li::before {
+      content: "✔";
+      position: absolute;
+      right: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .info-box.warm .guide-list li::before {
+      color: var(--accent-dark);
+    }
+
+    .child-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    @media (max-width: 500px) {
+      .child-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.8px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .input-group input.input-error,
+    .input-group select.input-error {
+      border-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .track-selector-box {
+      background: #fafcfd;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .track-selector-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .track-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .track-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .track-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .track-card:hover {
+      border-color: #9ec8cc;
+      background: #f6fbfb;
+    }
+
+    .track-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(30, 111, 120, 0.12);
+    }
+
+    .track-card .t-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .track-card .t-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .track-hint {
+      margin-top: 9px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      min-height: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(30, 111, 120, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ecf3f5;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #dfebee;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(242, 159, 5, 0.24);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Quiz screen */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .track-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e9f1f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #2ba69d 100%);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .question-card {
+      background: #fbfdfe;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-num {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #a86b00;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 15px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #9bc6ca;
+      background: #f5fbfb;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .option-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #b5c8cd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-circle {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-btn.selected .option-circle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+    }
+
+    /* Results screen */
+    .result-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .result-header h2 {
+      font-size: 1.24rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .chips-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      background: #edf5f6;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #d3e6e8;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, #fff9ea 0%, #fff2d6 100%);
+      border: 1.5px solid #f4cd7d;
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .highlight-card .label {
+      font-size: 0.84rem;
+      color: #975f00;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .highlight-card .main-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .highlight-card .sub-title {
+      font-size: 0.88rem;
+      color: #5c4b2b;
+      font-weight: 600;
+    }
+
+    .scores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .score-item {
+      background: #fafcfd;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .score-item.is-top {
+      border-color: var(--primary);
+      background: #f2fafb;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .score-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e9f1f3;
+      color: var(--muted);
+    }
+
+    .level-tag.primary-door {
+      background: #dff4ea;
+      color: #1b7346;
+    }
+
+    .level-tag.second-door {
+      background: #fff4db;
+      color: #9e6300;
+    }
+
+    .score-val {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .score-item.is-top .score-val {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .score-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e5eef0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #34b3a8 100%);
+      border-radius: 999px;
+    }
+
+    .score-tip {
+      font-size: 0.84rem;
+      color: #3f5362;
+      line-height: 1.75;
+    }
+
+    .multisensory-box {
+      background: var(--success-light);
+      border: 1.5px solid #bfe6d0;
+      border-radius: 15px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+    }
+
+    .multisensory-box h3 {
+      font-size: 0.97rem;
+      color: #18663e;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .multisensory-box p {
+      font-size: 0.88rem;
+      color: #224231;
+      line-height: 1.85;
+    }
+
+    .card-draft-box {
+      background: var(--purple-light);
+      border: 1.5px solid #d5cce8;
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-draft-box h3 {
+      font-size: 0.98rem;
+      color: #4a3b72;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-draft-box p {
+      font-size: 0.89rem;
+      color: #2e2942;
+      line-height: 1.85;
+    }
+
+    .admin-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .admin-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .admin-box p {
+      font-size: 0.89rem;
+      color: var(--text);
+      margin-bottom: 13px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .science-note {
+      background: #f8fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.75;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .admin-box, .action-row, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <span class="badge">دوره ۵ هفته‌ای «نقشه راه کشف استعداد کودک» • هفته اول</span>
+      <h1>🚪 چک‌لیست کانال ترجیحی یادگیری (وارک ساده)</h1>
+      <p>کشف «درِ ورودیِ راحت‌تر» برای جلب توجه کودک در کنار یادگیری چندحسی</p>
+    </div>
+
+    <div class="content">
+      <!-- صفحه اول: معرفی و تنظیمات -->
+      <section id="intro-screen" class="screen active">
+        <div class="info-box">
+          <h2>اصلاح علمی مهم پیش از شروع</h2>
+          <p>
+            مغز هیچ کودکی فقط با یک حس یاد نمی‌گیرد و <strong>یادگیری چندحسی</strong> برای همه عمیق‌تر است. هدف این چک‌لیست برچسب زدنِ ثابت روی کودک نیست؛ بلکه پیدا کردن <strong>«درِ ورودیِ بازتر و راحت‌تر»</strong> است تا موقع آموزش مهارت جدید، درس یا بازی‌های هفته‌های آینده، اول از آن در توجهش را جلب کنید و بعد بقیه‌ی حس‌ها را اضافه نمایید.
+          </p>
+        </div>
+
+        <div class="info-box warm">
+          <h2>۳ نکته برای پاسخ‌دهی دقیق‌تر</h2>
+          <ul class="guide-list">
+            <li>بر اساس رفتارهای واقعی فرزندتان در <strong>هفته‌های اخیر</strong> پاسخ دهید، نه تصور یا آرزوی شخصی.</li>
+            <li>کاملاً طبیعی است که کودک شما <strong>دو درِ ورودیِ باز</strong> (مثلاً دیداری و حرکتی هم‌زمان) داشته باشد.</li>
+            <li>نتیجه‌ی این چک‌لیست را حتماً در کنار <strong>آزمایش ۱۵ دقیقه‌ای یادگیری در خانه</strong> بررسی کنید (عملکرد واقعی در عمل همیشه اولویت دارد).</li>
+          </ul>
+        </div>
+
+        <div class="child-info-grid">
+          <div class="input-group">
+            <label for="child-name">نام فرزند <span class="req">*</span> (الزامی)</label>
+            <input type="text" id="child-name" required placeholder="مثلاً: آراد / سارا" oninput="clearIntroError()" />
+          </div>
+          <div class="input-group">
+            <label for="child-age">سن دقیق فرزند <span class="req">*</span> (الزامی)</label>
+            <select id="child-age" required onchange="onAgeChange()">
+              <option value="" selected disabled>سن فرزند را انتخاب کنید...</option>
+              <option value="3">۳ سال</option>
+              <option value="4">۴ سال</option>
+              <option value="5">۵ سال</option>
+              <option value="6">۶ سال</option>
+              <option value="7">۷ سال</option>
+              <option value="8">۸ سال</option>
+              <option value="9">۹ سال</option>
+              <option value="10">۱۰ سال</option>
+              <option value="11">۱۱ سال</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="track-selector-box">
+          <div class="track-selector-title">
+            نسخه چک‌لیست (به‌صورت خودکار بر اساس سن و سواد خواندن تنظیم می‌شود):
+          </div>
+          <div class="track-cards">
+            <button type="button" class="track-card" id="track-btn-young" onclick="selectTrack('young')">
+              <span class="t-title">🎨 نسخه ۳ تا ۶ سال (۳ کانال)</span>
+              <span class="t-desc">۱۲ سؤال بدون نیاز به سواد: دیداری، شنیداری و لمسی-حرکتی</span>
+            </button>
+            <button type="button" class="track-card" id="track-btn-older" onclick="selectTrack('older')">
+              <span class="t-title">📖 نسخه ۷ تا ۱۱ سال (۴ کانال)</span>
+              <span class="t-desc">۱۲ سؤال کامل VARK: دیداری، شنیداری، کلمه‌محور (خواندنی-نوشتنی) و حرکتی</span>
+            </button>
+          </div>
+          <div class="track-hint">
+            💡 نکته: اگر فرزند ۶ ساله‌تان هنوز سواد خواندن و نوشتن ندارد نسخه ۳ کانال، و اگر در کلاس اول می‌خواند و می‌نویسد نسخه ۴ کانال را انتخاب کنید.
+          </div>
+        </div>
+
+        <div id="intro-error" class="error-msg"></div>
+
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">شروع چک‌لیست ۱۲ سؤالی ◀</button>
+      </section>
+
+      <!-- صفحه دوم: سؤالات -->
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-meta">
+          <span id="active-track-pill" class="track-pill"></span>
+          <span id="active-child-pill" class="track-pill" style="background:#fff7e6; color:#9e6300;"></span>
+        </div>
+
+        <div class="progress-header">
+          <span id="progress-text">سؤال ۱ از ۱۲</span>
+          <span id="progress-percent">۸٪</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <span id="q-badge" class="question-num">سؤال ۱</span>
+          <div id="q-text" class="question-text"></div>
+        </div>
+
+        <div class="options" id="options-container">
+          <button type="button" class="option-btn" data-val="1" onclick="selectOption(1)">
+            <span>خیلی کم / به‌ندرت</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="2" onclick="selectOption(2)">
+            <span>کم / گاهی</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="3" onclick="selectOption(3)">
+            <span>متوسط</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="4" onclick="selectOption(4)">
+            <span>زیاد / بیشتر اوقات</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="5" onclick="selectOption(5)">
+            <span>خیلی زیاد / تقریباً همیشه</span>
+            <span class="option-circle"></span>
+          </button>
+        </div>
+
+        <div id="quiz-error" class="error-msg"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">قبلی</button>
+          <button type="button" class="btn btn-primary" id="next-btn" onclick="nextQuestion()">سؤال بعدی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه سوم: نتیجه -->
+      <section id="result-screen" class="screen">
+        <div class="result-header">
+          <h2>🚪 گزارش کانال ترجیحی یادگیری کودک</h2>
+          <div class="chips-row" id="result-chips"></div>
+        </div>
+
+        <div class="highlight-card">
+          <div id="highlight-label" class="label"></div>
+          <div id="highlight-main" class="main-title"></div>
+          <div id="highlight-sub" class="sub-title"></div>
+        </div>
+
+        <div id="scores-list" class="scores-list"></div>
+
+        <div class="multisensory-box">
+          <h3>🌈 فرمول پیشنهادی «درِ ورودی + یادگیری چندحسی» در خانه</h3>
+          <p id="multisensory-plan"></p>
+        </div>
+
+        <div class="card-draft-box">
+          <h3>🃏 متن پیشنهادی برای درج در «کارت قلق فرزند من» (بخش دوم)</h3>
+          <p id="card-draft-text"></p>
+        </div>
+
+        <div class="admin-box">
+          <h3>📩 ذخیره و ارسال گزارش هفته اول</h3>
+          <p>
+            پس از تکمیل، می‌توانید متن کامل این گزارش را کپی کرده و در کنار نتیجه‌ی آزمایش ۱۵ دقیقه‌ای برای <strong>ادمین کانال «آینده من»</strong> ارسال کنید.
+          </p>
+          <button type="button" class="btn btn-accent" onclick="copyResults()">
+            📋 کپی متن کامل گزارش برای ارسال به ادمین
+          </button>
+          <div id="copy-feedback" class="copy-feedback"></div>
+        </div>
+
+        <div class="action-row no-print">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+          <button type="button" class="btn btn-secondary" onclick="restartQuiz()">↻ انجام مجدد چک‌لیست</button>
+        </div>
+
+        <div class="science-note">
+          <strong>یادآوری علمی:</strong> این نتیجه برچسب ثابت و دائمی نیست. در کودکان ۳ تا ۶ سال تمایل به کانال حرکتی و دیداری کاملاً طبیعی و رایج است و با افزایش سن و رشد سواد، کانال‌های دیگر نیز بازتر می‌شوند. اگر نتیجه‌ی <strong>آزمایش ۱۵ دقیقه‌ای عملی</strong> در خانه با این چک‌لیست تفاوت داشت، اولویت اصلی با عملکرد واقعی کودک در آزمایش است.
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const CHANNELS = {
+      V: {
+        name: "کانال دیداری (یادگیری با چشم و تصویر)",
+        shortName: "دیداری",
+        icon: "👁️",
+        startTip: "برای جلب توجه اولیه، به‌جای توضیح شفاهی طولانی، اول شکل بکشید، کار را بی‌صدا جلوی چشمش انجام دهید یا از کارت تصویری، رنگ و نمودار ساده استفاده کنید.",
+        multiStep: "بعد از اینکه با تصویر و دیدنِ عملی توجهش جلب شد، از او بخواهید همان را با زبان خودش توضیح دهد (شنیداری) و با دست اجرا کند (حرکتی)."
+      },
+      A: {
+        name: "کانال شنیداری (یادگیری با گوش، صدا و ریتم)",
+        shortName: "شنیداری",
+        icon: "👂",
+        startTip: "برای شروع کار جدید، مطلب را در قالب قصه، شعر ریتمیک، گفت‌وگوی دونفره یا صدای بامزه مطرح کنید و محیط را از سر و صدای اضافی (مثل تلویزیون روشن) خلوت نگه دارید.",
+        multiStep: "بعد از اینکه از طریق قصه و گفت‌وگو جذب شد، یک تصویر یا نقاشی ساده برایش بکشید (دیداری) و اجازه دهید بخش عملی را خودش با دست بسازد (حرکتی)."
+      },
+      R: {
+        name: "کانال کلمه‌محور (یادگیری با خواندن و نوشتن)",
+        shortName: "کلمه‌محور (خواندنی-نوشتنی)",
+        icon: "📝",
+        startTip: "برای شروع آموزش یا بازی جدید، یک راهنمای کوتاهِ شماره‌گذاری‌شده، لیست چک‌تیک یا جدول ساده جلویش بگذارید و اجازه دهید خودش مراحل را بخواند یا یادداشت کند.",
+        multiStep: "بعد از خواندن یا نوشتن مراحل، با رسم شکل و نمودار رنگی (دیداری) و اجرای عملی یا توضیح بلند (حرکتی و شنیداری) یادگیری را عمیق‌تر کنید."
+      },
+      K: {
+        name: "کانال لمسی-حرکتی (یادگیری با دست، لمس و عمل)",
+        shortName: "لمسی-حرکتی",
+        icon: "🖐️",
+        startTip: "از همان ثانیه اول وسیله را به دست خودش بدهید تا لمس کند و امتحان کند؛ آموزش را با بازی حرکتی، خمیر، لگو، کارت‌بازی یا جابه‌جایی در اتاق شروع کنید و او را طولانی روی صندلی میخکوب نکنید.",
+        multiStep: "وقتی با لمس و حرکت درگیر بازی شد، هم‌زمان مراحل را کوتاه و ریتمیک بیان کنید (شنیداری) و با شکل یا رنگ روی کاغذ نشانش دهید (دیداری)."
+      }
+    };
+
+    // 12 questions for 3-6 years (4 per channel: V, A, K) — shuffled
+    const YOUNG_QUESTIONS = [
+      { ch: "V", text: "وقتی می‌خواهید یک کار جدید (مثل جمع کردن اسباب‌بازی یا ساختن کاردستی) را یادش بدهید، با دیدنِ انجام عملیِ شما یا دیدن عکس و نقاشی خیلی سریع‌تر می‌فهمد تا با توضیح شفاهی." },
+      { ch: "A", text: "شعرهای کودکانه، آهنگ‌ها، تیتراژ و دیالوگ کارتون‌ها یا جمله‌هایی را که شنیده، با سرعت بالا و به‌دقت حفظ می‌شود و تکرار می‌کند." },
+      { ch: "K", text: "برای یاد گرفتن یک بازی یا کار جدید صبرِ تماشا کردن یا گوش دادن طولانی ندارد و سریع می‌خواهد وسیله را خودش دست بگیرد، لمس کند و عملاً امتحانش کند." },
+      { ch: "V", text: "صورت آدم‌ها، مسیر پارک و مغازه‌ها یا جزئیات ظاهری کتاب‌های تصویری و تغییر رنگ و چیدمان اتاق خیلی خوب در ذهنش می‌ماند." },
+      { ch: "A", text: "موقع بازی کردن با خودش بلندبلند حرف می‌زند، یا برای عروسک‌ها، ماشین‌ها و حیواناتش صداگذاری و گفت‌وگو می‌سازد." },
+      { ch: "K", text: "موقع گوش دادن به قصه، غذا خوردن یا تماشای کتاب، مدام پاهایش را تکان می‌دهد، با یک شیء در دستش ور می‌رود یا دوست دارد حرکت کند." },
+      { ch: "V", text: "وقتی می‌خواهد یک اتفاق یا وسیله را برایتان تعریف کند، از جمله‌هایی مثل «ببین این‌جوری بود» استفاده می‌کند و با دست‌هایش شکل و اندازه‌اش را در هوا نشان می‌دهد." },
+      { ch: "A", text: "به لحن صدای شما خیلی حساس است و از طرفی، سر و صدای اضافه در محیط (مثل صدای تلویزیون یا همهمه) خیلی سریع تمرکز و حواسش را به هم می‌زند." },
+      { ch: "K", text: "در فعالیت‌های دستی و حرکتی (مثل خمیربازی، لگو، آشپزی ساده، آب‌بازی و بازی‌های بدنی) خیلی عمیق‌تر و با اشتیاق‌تر از نشستنِ ساکت یاد می‌گیرد." },
+      { ch: "V", text: "عاشق کتاب‌های پرعکس، کارت‌های تصویری، نقاشی کشیدن، رنگ‌آمیزی یا تطبیق دادن شکل‌ها و رنگ‌ها با یکدیگر است." },
+      { ch: "A", text: "اگر قوانین روزمره (مثل مسواک زدن یا مرتب کردن اتاق) را به‌صورت شعر، ریتم یا قصه‌ی کوتاه بگویید، خیلی بهتر همکاری می‌کند تا با دستور ساده." },
+      { ch: "K", text: "عاشق باز و بسته کردن درِ بطری‌ها، قوطی‌ها، دکمه‌ها، زیپ‌ها و کشف کردن اشیا از طریق لمس کردن و جابه‌جا کردن آن‌هاست." }
+    ];
+
+    // 12 questions for 7-11 years (3 per channel: V, A, R, K) — shuffled
+    const OLDER_QUESTIONS = [
+      { ch: "V", text: "وقتی درسی یا مهارت جدیدی را با شکل، نمودار، رنگ‌آمیزی یا نمایش عملی جلوی چشمش یاد می‌دهید، خیلی سریع‌تر می‌فهمد تا وقتی فقط شفاهی توضیح دهید." },
+      { ch: "A", text: "اگر درسی را مثل قصه برایش تعریف کنید، یا خودش با صدای بلند بخواند و نقش معلم را برای شما بازی کند، خیلی بهتر در ذهنش می‌ماند." },
+      { ch: "R", text: "وقتی بازی فکری، لگو یا وسیله‌ی جدیدی می‌خرید، دوست دارد قبل از توضیح شما خودش دفترچه راهنما یا نوشته‌های روی جعبه را بخواند." },
+      { ch: "K", text: "تا خودش عملاً درگیر کار نشود، وسیله را لمس نکند و با دست‌هایش تمرین و آزمایش نکند، از روی توضیح یا فقط نگاه کردن کامل قانع و مسلط نمی‌شود." },
+      { ch: "V", text: "هنگام گوش دادن به درس یا توضیح شما، تمایل دارد حاشیه‌ی دفترش نقاشی و شکل بکشد، یا از ماژیک‌های رنگی و فلش برای فهمیدن مطالب کمک بگیرد." },
+      { ch: "A", text: "شعرها، ضرب‌آهنگ‌ها و مکالمه‌هایی را که می‌شنود خیلی خوب به خاطر می‌سپارد؛ و در عوض، سر و صدای اضافه‌ی محیط هنگام درس خواندن خیلی راحت تمرکزش را به هم می‌زند." },
+      { ch: "R", text: "از لیست نوشتن، جدول کشیدن، شماره‌گذاری کردن مراحل کار، برچسب زدن روی وسایلش یا خلاصه‌نویسی نکات مهم لذت می‌برد." },
+      { ch: "K", text: "موقع درس خواندن یا فکر کردن، نیاز دارد کمی تحرک داشته باشد (مثلاً راه برود، پایش را تکان دهد یا با خودکار و پاک‌کن ور برود) و نشستن طولانی پشت میز کلافه‌اش می‌کند." },
+      { ch: "V", text: "حافظه‌ی تصویری خوبی دارد؛ چهره‌ها، مسیرها، جای دقیق مطالب در صفحه‌ی کتاب و جزئیات ظاهری تصاویر خیلی خوب یادش می‌ماند." },
+      { ch: "A", text: "از گفت‌وگو کردن، توضیح دادن بلندبلند افکارش، شنیدن فایل‌های صوتی و داستان‌های شنیداری یا بازی با ریتم و آهنگ برای یادگیری (مثل جدول ضرب) استقبال می‌کند." },
+      { ch: "R", text: "به خواندن کتاب‌های داستانی و علمی یا نوشتن یادداشت، قانون بازی و داستان علاقه دارد و وقتی مطلبی را خودش می‌نویسد بهتر به خاطر می‌سپارد." },
+      { ch: "K", text: "درس‌ها و مهارت‌هایی که آزمایش عملی، ساخت کاردستی، ایفای نقش، بازی حرکتی یا دست‌ورزی دارند را با اشتیاق و سرعت بسیار بیشتری یاد می‌گیرد." }
+    ];
+
+    let selectedTrack = null; // 'young' or 'older'
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let answers = [];
+    let lastSummaryText = "";
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g, "٫");
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearIntroError() {
+      document.getElementById("intro-error").textContent = "";
+      document.getElementById("child-name").classList.remove("input-error");
+      document.getElementById("child-age").classList.remove("input-error");
+    }
+
+    function selectTrack(track) {
+      selectedTrack = track;
+      document.getElementById("track-btn-young").classList.toggle("selected", track === "young");
+      document.getElementById("track-btn-older").classList.toggle("selected", track === "older");
+      document.getElementById("intro-error").textContent = "";
+    }
+
+    function onAgeChange() {
+      clearIntroError();
+      const age = Number(document.getElementById("child-age").value);
+      if (age >= 3 && age <= 6) {
+        selectTrack("young");
+      } else if (age >= 7 && age <= 11) {
+        selectTrack("older");
+      }
+    }
+
+    function startQuiz() {
+      const nameEl = document.getElementById("child-name");
+      const ageEl = document.getElementById("child-age");
+      const errEl = document.getElementById("intro-error");
+
+      const childName = nameEl.value.trim();
+      const childAge = ageEl.value;
+
+      nameEl.classList.remove("input-error");
+      ageEl.classList.remove("input-error");
+
+      if (!childName && !childAge) {
+        nameEl.classList.add("input-error");
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً پیش از شروع، نام و سن دقیق فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!childName) {
+        nameEl.classList.add("input-error");
+        errEl.textContent = "لطفاً نام فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!childAge) {
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً سن دقیق فرزندتان (۳ تا ۱۱ سال) را انتخاب کنید.";
+        ageEl.focus();
+        return;
+      }
+      if (!selectedTrack) {
+        selectedTrack = Number(childAge) <= 6 ? "young" : "older";
+      }
+
+      activeQuestions = selectedTrack === "young" ? YOUNG_QUESTIONS : OLDER_QUESTIONS;
+      answers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById("active-track-pill").textContent =
+        selectedTrack === "young" ? "🎨 نسخه ۳–۶ سال (۳ کانال)" : "📖 نسخه ۷–۱۱ سال (۴ کانال VARK)";
+      document.getElementById("active-child-pill").textContent = `${childName} • ${toFa(childAge)} سال`;
+
+      renderQuestion();
+      showScreen("quiz-screen");
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const num = currentIndex + 1;
+      const total = activeQuestions.length;
+      const pct = Math.round((num / total) * 100);
+
+      document.getElementById("progress-text").textContent = `سؤال ${toFa(num)} از ${toFa(total)}`;
+      document.getElementById("progress-percent").textContent = `${toFa(pct)}٪`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("q-badge").textContent = `سؤال ${toFa(num)}`;
+      document.getElementById("q-text").textContent = q.text;
+      document.getElementById("quiz-error").textContent = "";
+
+      const sel = answers[currentIndex];
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.getAttribute("data-val")) === sel);
+      });
+
+      document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
+      document.getElementById("next-btn").textContent =
+        currentIndex === total - 1 ? "مشاهده درِ ورودی یادگیری ✅" : "سؤال بعدی ◀";
+    }
+
+    function selectOption(val) {
+      answers[currentIndex] = val;
+      document.getElementById("quiz-error").textContent = "";
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.getAttribute("data-val")) === val);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentIndex] === null) {
+        document.getElementById("quiz-error").textContent = "لطفاً پیش از ادامه، یکی از گزینه‌ها را انتخاب کنید.";
+        return;
+      }
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      const childName = document.getElementById("child-name").value.trim();
+      const childAge = document.getElementById("child-age").value;
+      const listEl = document.getElementById("scores-list");
+      listEl.innerHTML = "";
+
+      const keys = selectedTrack === "young" ? ["V", "A", "K"] : ["V", "A", "R", "K"];
+      const maxPerChannel = selectedTrack === "young" ? 20 : 15;
+
+      const sums = {};
+      keys.forEach(k => sums[k] = 0);
+      activeQuestions.forEach((q, idx) => {
+        sums[q.ch] += answers[idx];
+      });
+
+      const sorted = keys
+        .map(key => ({
+          key,
+          name: CHANNELS[key].name,
+          shortName: CHANNELS[key].shortName,
+          icon: CHANNELS[key].icon,
+          score: sums[key],
+          max: maxPerChannel,
+          pct: Math.round((sums[key] / maxPerChannel) * 100),
+          startTip: CHANNELS[key].startTip,
+          multiStep: CHANNELS[key].multiStep
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const chipsEl = document.getElementById("result-chips");
+      chipsEl.innerHTML = `
+        <span class="meta-chip">👤 نام فرزند: ${childName}</span>
+        <span class="meta-chip">🎂 سن: ${toFa(childAge)} سال</span>
+        <span class="meta-chip">${selectedTrack === "young" ? "🎨 نسخه ۳–۶ سال (۳ کانال)" : "📖 نسخه ۷–۱۱ سال (۴ کانال)"}</span>
+      `;
+
+      const topScore = sorted[0].score;
+      const topPct = sorted[0].pct;
+      // Treat channels within 1 point (or tied) as co-primary open doors
+      const openDoors = sorted.filter(item => (topScore - item.score) <= 1);
+      const lowest = sorted[sorted.length - 1];
+
+      document.getElementById("highlight-label").textContent =
+        openDoors.length > 1
+          ? "🌟 درهای ورودیِ باز و راحت‌تر برای جلب توجه فرزند شما (دوکاناله/چندکاناله):"
+          : "🌟 درِ ورودیِ راحت‌تر برای جلب توجه و شروع یادگیری فرزند شما:";
+
+      document.getElementById("highlight-main").textContent =
+        openDoors.map(d => `${d.icon} ${d.shortName}`).join("  +  ");
+
+      if (openDoors.length > 1) {
+        document.getElementById("highlight-sub").textContent =
+          `بسیار عالی! ${childName} هم‌زمان از چند درِ باز و روان به اطلاعات وارد می‌شود (${openDoors.map(d => `${d.shortName} ${toFa(d.pct)}٪`).join(" و ")}).`;
+      } else {
+        const second = sorted[1];
+        document.getElementById("highlight-sub").textContent =
+          `کانال کمکیِ بعدی: ${second.icon} ${second.shortName} (${toFa(second.pct)}٪)`;
+      }
+
+      sorted.forEach((item, idx) => {
+        const isPrimary = (topScore - item.score) <= 1;
+        const isSecond = !isPrimary && idx === openDoors.length;
+        const badgeHtml = isPrimary
+          ? `<span class="level-tag primary-door">درِ ورودی بازتر</span>`
+          : (isSecond ? `<span class="level-tag second-door">کانال کمکی</span>` : "");
+
+        const div = document.createElement("div");
+        div.className = "score-item" + (isPrimary ? " is-top" : "");
+        div.innerHTML = `
+          <div class="score-row">
+            <span>${item.icon} ${item.name}</span>
+            <div class="score-right">
+              ${badgeHtml}
+              <span class="score-val">${toFa(item.score)} از ${toFa(item.max)} (${toFa(item.pct)}٪)</span>
+            </div>
+          </div>
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" style="width: ${item.pct}%"></div>
+          </div>
+          <div class="score-tip">🔑 <strong>روش ورود از این در:</strong> ${item.startTip}</div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      // Multisensory formula text
+      const mainDoor = sorted[0];
+      const others = sorted.slice(1).map(x => x.shortName).join(" و ");
+      const multiText =
+        openDoors.length > 1
+          ? `برای شروع هر بازی یا آموزش جدید با ${childName}، ابتدا از ترکیب <strong>${openDoors.map(d => d.shortName).join(" و ")}</strong> وارد شوید تا مقاومت اولیه بشکند؛ سپس برای عمیق‌تر شدن یادگیری، کانال‌های دیگر (${sorted.filter(s => !openDoors.includes(s)).map(s => s.shortName).join(" و ") || "همه‌ی حس‌ها"}) را نیز به‌تدریج در قالب بازی اضافه کنید.`
+          : `برای شروع هر مهارت یا درس جدید با ${childName}، ابتدا از درِ <strong>${mainDoor.shortName}</strong> وارد شوید (${mainDoor.multiStep}) و در ادامه سایر کانال‌ها (${others}) را نیز کنار آن فعال کنید تا یادگیری او چندحسی و ماندگار شود.`;
+      document.getElementById("multisensory-plan").innerHTML = multiText;
+
+      // Draft for Card of Gheleg (Section 2)
+      const doorNames = openDoors.map(d => `«${d.shortName}»`).join(" و ");
+      const lowNote =
+        (topPct - lowest.pct) >= 15
+          ? ` شروع کردنِ صرفاً با کانال «${lowest.shortName}» بدون کمک سایر حس‌ها ممکن است زودتر حوصله‌اش را سر ببرد.`
+          : ` بین کانال‌ها فاصله‌ی زیادی ندارد و انعطاف خوبی در روش‌های مختلف یادگیری نشان می‌دهد.`;
+      const draftSentence =
+        `درِ ورودی راحت‌تر برای جلب توجه ${childName}: ${doorNames} (در کنار یادگیری چندحسی).${lowNote} [نکته: پس از اجرای آزمایش ۱۵ دقیقه‌ای خانگی، نتیجه‌ی عملی را هم در این بخش تأیید یا تکمیل کنید.]`;
+      document.getElementById("card-draft-text").textContent = draftSentence;
+
+      // Copy text for Admin
+      const lines = [
+        "🚪 گزارش چک‌لیست کانال ترجیحی یادگیری — وارک ساده (هفته اول دوره نقشه راه کشف استعداد کودک)",
+        `👤 نام فرزند: ${childName}`,
+        `🎂 سن: ${toFa(childAge)} سال (${selectedTrack === "young" ? "نسخه ۳ تا ۶ سال • ۳ کانال" : "نسخه ۷ تا ۱۱ سال • ۴ کانال"})`,
+        "— — — — —",
+        ...sorted.map(i => `${i.icon} ${i.shortName}: ${toFa(i.score)} از ${toFa(i.max)} (${toFa(i.pct)}٪)`),
+        "— — — — —",
+        `🌟 درِ ورودی راحت‌تر: ${openDoors.map(d => d.shortName).join(" + ")}`
+      ];
+      lastSummaryText = lines.join("\n");
+
+      document.getElementById("copy-feedback").textContent = "";
+      showScreen("result-screen");
+    }
+
+    function copyResults() {
+      const fb = document.getElementById("copy-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText).then(() => {
+          fb.textContent = "✅ متن کامل گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» بفرستید.";
+        }).catch(() => fallbackCopy(fb));
+      } else {
+        fallbackCopy(fb);
+      }
+    }
+
+    function fallbackCopy(fb) {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        fb.textContent = "✅ متن کامل گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» بفرستید.";
+      } catch (e) {
+        fb.textContent = "لطفاً از صفحه نتیجه اسکرین‌شات بگیرید و برای ادمین ارسال کنید.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      answers = [];
+      showScreen("intro-screen");
+    }
+  </script>
+</body>
+</html>
