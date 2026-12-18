@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>چک‌لیست قلق رفتاری کودک | هفته اول دوره نقشه راه کشف استعداد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e6f78;
+      --primary-dark: #145158;
+      --primary-light: #e8f5f6;
+      --accent: #f29f05;
+      --accent-dark: #d48800;
+      --accent-light: #fff7e6;
+      --purple: #6b5b95;
+      --purple-light: #f3f0fa;
+      --success: #2a9d63;
+      --success-light: #eaf8f0;
+      --danger: #d14343;
+      --danger-light: #fff3f3;
+      --bg: #f5f9fa;
+      --card: #ffffff;
+      --text: #1f2d3d;
+      --muted: #5a6d7c;
+      --border: #dfe9ec;
+      --radius: 20px;
+      --shadow: 0 12px 34px rgba(20, 62, 74, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(155deg, #ebf5f6 0%, #f8fbfc 52%, #fff8eb 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 36px;
+      line-height: 1.85;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 26px 24px 22px;
+      text-align: center;
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.42rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .top-banner p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .content {
+      padding: 24px;
+    }
+
+    @media (max-width: 520px) {
+      .content {
+        padding: 18px 16px 22px;
+      }
+      .top-banner {
+        padding: 22px 16px 18px;
+      }
+      .top-banner h1 {
+        font-size: 1.25rem;
+      }
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.28s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+    }
+
+    .info-box.warm {
+      background: var(--accent-light);
+      border-right-color: var(--accent);
+    }
+
+    .info-box h2 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .info-box.warm h2 {
+      color: #9e6300;
+    }
+
+    .guide-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-right: 22px;
+      margin-bottom: 7px;
+      font-size: 0.89rem;
+      color: var(--text);
+    }
+
+    .guide-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .guide-list li::before {
+      content: "✔";
+      position: absolute;
+      right: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .info-box.warm .guide-list li::before {
+      color: var(--accent-dark);
+    }
+
+    .child-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+
+    @media (max-width: 500px) {
+      .child-info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .req {
+      color: var(--danger);
+      font-weight: 800;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.8px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .input-group input.input-error,
+    .input-group select.input-error {
+      border-color: var(--danger);
+      background: var(--danger-light);
+    }
+
+    .track-selector-box {
+      background: #fafcfd;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .track-selector-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .track-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .track-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .track-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 12px 13px;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      transition: all 0.18s ease;
+    }
+
+    .track-card:hover {
+      border-color: #9ec8cc;
+      background: #f6fbfb;
+    }
+
+    .track-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 4px 12px rgba(30, 111, 120, 0.12);
+    }
+
+    .track-card .t-title {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    .track-card .t-desc {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .track-hint {
+      margin-top: 9px;
+      font-size: 0.79rem;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 12px;
+      min-height: 22px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(30, 111, 120, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ecf3f5;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #dfebee;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(242, 159, 5, 0.24);
+    }
+
+    .btn-accent:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Quiz screen */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .track-pill {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e9f1f3;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #2ba69d 100%);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .question-card {
+      background: #fbfdfe;
+      border: 1.5px solid var(--border);
+      border-radius: 15px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .question-num {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #a86b00;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-size: 1.03rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.9;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: right;
+      padding: 12px 15px;
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #9bc6ca;
+      background: #f5fbfb;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .option-circle {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #b5c8cd;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-circle {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-btn.selected .option-circle::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 12px;
+    }
+
+    /* Results screen */
+    .result-header {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .result-header h2 {
+      font-size: 1.24rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .chips-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      background: #edf5f6;
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid #d3e6e8;
+    }
+
+    .highlight-card {
+      background: linear-gradient(135deg, #fff9ea 0%, #fff2d6 100%);
+      border: 1.5px solid #f4cd7d;
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .highlight-card .label {
+      font-size: 0.84rem;
+      color: #975f00;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .highlight-card .main-title {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    .highlight-card .sub-title {
+      font-size: 0.88rem;
+      color: #5c4b2b;
+      font-weight: 600;
+    }
+
+    .scores-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .score-item {
+      background: #fafcfd;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .score-item.is-top {
+      border-color: var(--primary);
+      background: #f2fafb;
+    }
+
+    .score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .score-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .level-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #e9f1f3;
+      color: var(--muted);
+    }
+
+    .level-tag.high {
+      background: #dff4ea;
+      color: #1b7346;
+    }
+
+    .level-tag.mid {
+      background: #fff4db;
+      color: #9e6300;
+    }
+
+    .level-tag.low {
+      background: #eef2fa;
+      color: #465a8a;
+    }
+
+    .score-val {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .score-item.is-top .score-val {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .score-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #e5eef0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .score-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #34b3a8 100%);
+      border-radius: 999px;
+    }
+
+    .score-tip {
+      font-size: 0.84rem;
+      color: #3f5362;
+      line-height: 1.7;
+    }
+
+    .card-draft-box {
+      background: var(--purple-light);
+      border: 1.5px solid #d5cce8;
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .card-draft-box h3 {
+      font-size: 0.98rem;
+      color: #4a3b72;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .card-draft-box p {
+      font-size: 0.89rem;
+      color: #2e2942;
+      line-height: 1.85;
+    }
+
+    .admin-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .admin-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .admin-box p {
+      font-size: 0.89rem;
+      color: var(--text);
+      margin-bottom: 13px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 500px) {
+      .action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .copy-feedback {
+      font-size: 0.84rem;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .science-note {
+      background: #f8fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.75;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        max-width: 100%;
+      }
+      .admin-box, .action-row, .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <span class="badge">دوره ۵ هفته‌ای «نقشه راه کشف استعداد کودک» • هفته اول</span>
+      <h1>🧭 چک‌لیست شناخت قلق رفتاری کودک</h1>
+      <p>تفکیک هوشمند سنی: چک‌لیست خلق‌وخو (۳ تا ۶ سال) | قلق ارتباطی-رفتاری (۷ تا ۱۱ سال)</p>
+    </div>
+
+    <div class="content">
+      <!-- صفحه اول: معرفی و تنظیمات -->
+      <section id="intro-screen" class="screen active">
+        <div class="info-box">
+          <h2>هدف این چک‌لیست چیست؟</h2>
+          <p>
+            پیش از ورود به سنجش هوش‌ها و بازی‌های هفته‌های آینده، این چک‌لیست کمک می‌کند <strong>دفترچه راهنمای قلق رفتاری فرزندتان</strong> را بشناسید تا بدانید با چه لحنی، در چه فضایی و با چه ریتمی با او همراه شوید که مقاومت نکند و بهترین عملکرد خودش را نشان دهد.
+          </p>
+        </div>
+
+        <div class="info-box warm">
+          <h2>۴ قانون طلایی پیش از پاسخ‌دهی</h2>
+          <ul class="guide-list">
+            <li>این چک‌لیست توسط <strong>والدین به‌تنهایی</strong> و در یک زمان آرام تکمیل می‌شود (نه درست پس از خستگی یا بحث با کودک).</li>
+            <li>بر اساس <strong>الگوی تکراری چند هفته‌ی اخیر</strong> پاسخ دهید؛ نه حال لحظه‌ای یک روز و نه آرزوهای شخصی.</li>
+            <li>هیچ گزینه‌ی «خوب» یا «بد» وجود ندارد؛ هر الگوی رفتاری نقاط قوت و قلق ارتباطی مخصوص خودش را دارد.</li>
+            <li>خروجی این چک‌لیست یک <strong>زبان ساده برای ارتباط بهتر در خانه</strong> است، نه برچسب شخصیتی ثابت و دائمی روی کودک.</li>
+          </ul>
+        </div>
+
+        <div class="child-info-grid">
+          <div class="input-group">
+            <label for="child-name">نام فرزند <span class="req">*</span> (الزامی)</label>
+            <input type="text" id="child-name" required placeholder="مثلاً: آراد / سارا" oninput="clearIntroError()" />
+          </div>
+          <div class="input-group">
+            <label for="child-age">سن دقیق فرزند <span class="req">*</span> (الزامی)</label>
+            <select id="child-age" required onchange="onAgeChange()">
+              <option value="" selected disabled>سن فرزند را انتخاب کنید...</option>
+              <option value="3">۳ سال</option>
+              <option value="4">۴ سال</option>
+              <option value="5">۵ سال</option>
+              <option value="6">۶ سال</option>
+              <option value="7">۷ سال</option>
+              <option value="8">۸ سال</option>
+              <option value="9">۹ سال</option>
+              <option value="10">۱۰ سال</option>
+              <option value="11">۱۱ سال</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="track-selector-box">
+          <div class="track-selector-title">
+            <span>مسیر ارزیابی (به‌صورت خودکار بر اساس سن تنظیم می‌شود):</span>
+          </div>
+          <div class="track-cards">
+            <button type="button" class="track-card" id="track-btn-young" onclick="selectTrack('young')">
+              <span class="t-title">🌱 چک‌لیست خلق‌وخو (۳ تا ۶ سال)</span>
+              <span class="t-desc">۱۲ سؤال در ۴ بُعد: موتور انرژی، انطباق‌پذیری، سماجت و حساسیت محیطی</span>
+            </button>
+            <button type="button" class="track-card" id="track-btn-older" onclick="selectTrack('older')">
+              <span class="t-title">🤝 قلق ارتباطی-رفتاری (۷ تا ۱۱ سال)</span>
+              <span class="t-desc">۱۲ سؤال با الهام از مدل دیسک (DISC) برای شناخت سبک ارتباط و بازی با هم‌سالان</span>
+            </button>
+          </div>
+          <div class="track-hint">
+            💡 نکته برای ۶ تا ۷ سال: اگر فرزندتان هنوز در مهد یا پیش‌دبستانی است «خلق‌وخو» و اگر وارد کلاس اول مدرسه شده «قلق ارتباطی» را انتخاب کنید.
+          </div>
+        </div>
+
+        <div id="intro-error" class="error-msg"></div>
+
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">شروع چک‌لیست ۱۲ سؤالی ◀</button>
+      </section>
+
+      <!-- صفحه دوم: سؤالات -->
+      <section id="quiz-screen" class="screen">
+        <div class="quiz-meta">
+          <span id="active-track-pill" class="track-pill"></span>
+          <span id="active-child-pill" class="track-pill" style="background:#fff7e6; color:#9e6300;"></span>
+        </div>
+
+        <div class="progress-header">
+          <span id="progress-text">سؤال ۱ از ۱۲</span>
+          <span id="progress-percent">۸٪</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <span id="q-badge" class="question-num">سؤال ۱</span>
+          <div id="q-text" class="question-text"></div>
+        </div>
+
+        <div class="options" id="options-container">
+          <button type="button" class="option-btn" data-val="1" onclick="selectOption(1)">
+            <span>خیلی کم / به‌ندرت</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="2" onclick="selectOption(2)">
+            <span>کم / گاهی</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="3" onclick="selectOption(3)">
+            <span>متوسط</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="4" onclick="selectOption(4)">
+            <span>زیاد / بیشتر اوقات</span>
+            <span class="option-circle"></span>
+          </button>
+          <button type="button" class="option-btn" data-val="5" onclick="selectOption(5)">
+            <span>خیلی زیاد / تقریباً همیشه</span>
+            <span class="option-circle"></span>
+          </button>
+        </div>
+
+        <div id="quiz-error" class="error-msg"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">قبلی</button>
+          <button type="button" class="btn btn-primary" id="next-btn" onclick="nextQuestion()">سؤال بعدی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه سوم: نتیجه -->
+      <section id="result-screen" class="screen">
+        <div class="result-header">
+          <h2 id="result-title">📋 گزارش قلق رفتاری کودک</h2>
+          <div class="chips-row" id="result-chips"></div>
+        </div>
+
+        <div class="highlight-card">
+          <div id="highlight-label" class="label"></div>
+          <div id="highlight-main" class="main-title"></div>
+          <div id="highlight-sub" class="sub-title"></div>
+        </div>
+
+        <div id="scores-list" class="scores-list"></div>
+
+        <div class="card-draft-box">
+          <h3>🃏 متن پیشنهادی برای درج در «کارت قلق فرزند من» (بخش اول)</h3>
+          <p id="card-draft-text"></p>
+        </div>
+
+        <div class="admin-box">
+          <h3>📩 ذخیره و ارسال گزارش هفته اول</h3>
+          <p>
+            می‌توانید متن کامل این گزارش را برای ثبت در <strong>«کارت قلق فرزند من»</strong> نگه دارید و برای <strong>ادمین کانال «آینده من»</strong> ارسال کنید.
+          </p>
+          <button type="button" class="btn btn-accent" onclick="copyResults()">
+            📋 کپی متن کامل گزارش برای ارسال به ادمین
+          </button>
+          <div id="copy-feedback" class="copy-feedback"></div>
+        </div>
+
+        <div class="action-row no-print">
+          <button type="button" class="btn btn-secondary" onclick="window.print()">🖨️ چاپ / ذخیره PDF</button>
+          <button type="button" class="btn btn-secondary" onclick="restartQuiz()">↻ انجام مجدد چک‌لیست</button>
+        </div>
+
+        <div id="science-note" class="science-note"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const YOUNG_DIMS = {
+      energy: {
+        name: "موتور انرژی و تحرک بدنی",
+        icon: "⚡",
+        tips: {
+          high: "موتور انرژی بسیار بالاست؛ پیش از بازی‌های فکری یا نشستنی، ۱۰ دقیقه تخلیه حرکتی داشته باشید یا خود آموزش را به‌صورت ایستاده و حرکتی اجرا کنید.",
+          mid: "سطح انرژی متعادلی دارد؛ هم می‌تواند در بازی‌های حرکتی همراه شود و هم به نسبت سنش پای فعالیت‌های آرام بنشیند.",
+          low: "موتور انرژی آرام‌تری دارد؛ با بازی‌های نشسته، لمسی و کم‌هیاهو راحت‌تر ارتباط می‌گیرد و از شلوغی فیزیکی زیاد زودتر خسته می‌شود."
+        }
+      },
+      adaptability: {
+        name: "سرعت انطباق در محیط و جمع جدید",
+        icon: "🌿",
+        tips: {
+          high: "در محیط‌ها و جمع‌های جدید زود گرم می‌شود و با کنجکاوی جلو می‌رود؛ فقط یادتان باشد قوانین ساده ایمنی و مرزهای فضا را کوتاه یادآوری کنید.",
+          mid: "پس از چند دقیقه آشنایی و همراهی اولیه شما، با محیط یا بازی جدید همراه می‌شود.",
+          low: "خلق‌وخوی محتاط و کندانطباق دارد؛ در جمع یا کلاس جدید اصلاً هولش ندهید و ۱۰ تا ۱۵ دقیقه اول کنارش بمانید تا با امنیت گرم شود."
+        }
+      },
+      persistence: {
+        name: "میزان سماجت و تحمل ناکامی",
+        icon: "🧱",
+        tips: {
+          high: "در برابر چالش‌ها پیگیر و پرتلاش است؛ به‌جای تعریف کلی از هوشش، همین تلاش و دست‌نکشیدن از کار را تحسین کنید.",
+          mid: "تحمل ناکامی متعادلی دارد؛ اگر چالش کمی سخت شد، با یک راهنمایی کوچک و حفظ آرامش دوباره به مسیر برمی‌گردد.",
+          low: "در مواجهه با خراب شدن کار یا سختی اولیه زود دلسرد می‌شود؛ چالش‌ها و بازی‌ها را از سطح بسیار ساده شروع کنید تا ابتدا طعم موفقیت را بچشد و پله‌پله سخت‌تر کنید."
+        }
+      },
+      sensitivity: {
+        name: "حساسیت به محیط و تغییر برنامه",
+        icon: "🔔",
+        tips: {
+          high: "سیستم حسی دقیق و حساسی دارد؛ هنگام بازی و یادگیری محیط را آرام و کم‌صدا نگه دارید و ۵ تا ۱۰ دقیقه قبل از هر تغییر برنامه به او خبر دهید.",
+          mid: "حساسیت محیطی متعادلی دارد؛ فقط در زمان خستگی یا شلوغی بیش‌ازحد نیاز به فضای آرام‌تر دارد.",
+          low: "در برابر صداها و تغییرات ناگهانی برنامه انعطاف‌پذیرتر است و به‌راحتی با شرایط مختلف کنار می‌آید."
+        }
+      }
+    };
+
+    const YOUNG_QUESTIONS = [
+      { dim: "energy", text: "در طول روز، بیشتر وقتش را در حال دویدن، پریدن، بالا رفتن از مبل یا تکان خوردن است و نشستن طولانی در یک جا برایش سخت است." },
+      { dim: "adaptability", text: "وقتی وارد یک مهمانی، پارک یا کلاس جدید می‌شود، خیلی سریع با فضا و آدم‌های جدید راحت می‌شود و بدون چسبیدن طولانی به شما شروع به بازی می‌کند." },
+      { dim: "persistence", text: "وقتی برج لگو یا لیوان‌هایش می‌ریزد یا تکه‌ی پازلش جا نمی‌رود، به‌جای اینکه سریع گریه کند یا کار را ول کند، دوباره و چندباره تلاش می‌کند." },
+      { dim: "sensitivity", text: "نسبت به صداهای بلند و ناگهانی (مثل جاروبرقی، سشوار یا همهمه‌ی شلوغ مهمانی) یا نور زیاد، خیلی سریع کلافه، مضطرب یا دستپاچه می‌شود." },
+      { dim: "energy", text: "حتی وقتی مشغول بازی آرام یا تماشای کتاب است، باز هم بدنش (دست‌ها، پاها یا حالت نشستنش) مدام در حال حرکت و جابه‌جایی است." },
+      { dim: "adaptability", text: "نسبت به تجربه‌های جدید (مثل بازی جدید، غذای جدید یا اسباب‌بازی ناآشنا) بیشتر از اینکه عقب بکشد، با کنجکاوی جلو می‌رود و امتحانش می‌کند." },
+      { dim: "persistence", text: "اگر در انجام یک کار (مثل بستن دکمه، باز کردن در قوطی یا کشیدن یک شکل) به مشکل بخورد، صبوری به خرج می‌دهد و تا راهش را پیدا نکند دست از کار نمی‌کشد." },
+      { dim: "sensitivity", text: "نسبت به جزئیات حسی مثل زبری لباس، مارک پشت یقه، بوی بعضی غذاها یا خیس و کثیف شدن دست‌هایش حساسیت بالایی نشان می‌دهد." },
+      { dim: "energy", text: "اگر یک روز به پارک نرود یا تحرک بدنی کافی نداشته باشد، عصر و شب خیلی زود بی‌قرار، بهانه‌گیر یا پرانرژی‌تر از معمول می‌شود." },
+      { dim: "adaptability", text: "در جمع بچه‌های هم‌سن‌وسال که قبلاً آن‌ها را ندیده، خیلی زود یخش باز می‌شود و وارد بازی مشترک با آن‌ها می‌شود." },
+      { dim: "persistence", text: "وقتی در یک بازی می‌بازد یا چیزی دقیقاً آن‌طور که می‌خواهد پیش نمی‌رود، نسبتاً سریع آرام می‌شود و می‌تواند به بازی ادامه دهد." },
+      { dim: "sensitivity", text: "اگر برنامه‌ی روزمره‌اش ناگهانی عوض شود (مثلاً قرار بوده به پارک بروید اما مسیر عوض شود یا مهمان سرزده بیاید)، خیلی زود به هم می‌ریزد و سخت با تغییر کنار می‌آید." }
+    ];
+
+    const OLDER_STYLES = {
+      D: {
+        name: "مدل «فرمانده» (جسور و نتیجه‌گرا)",
+        shortName: "فرمانده",
+        icon: "🦁",
+        tip: "با او وارد جنگ قدرت و دستور مستقیم نشوید؛ کارها را در قالب «حق انتخاب محدود» و «چالش هیجان‌انگیز» مطرح کنید و مهارت مدیریت باخت را به شکل چالش کاپیتانی تمرین کنید.",
+        redFlag: "دستور تحکمی بی‌اختیار، مقدمه‌چینی طولانی و احساس باخت یا کنترل شدن."
+      },
+      I: {
+        name: "مدل «پرانرژی و اجتماعی» (گرم و هیجان‌خواه)",
+        shortName: "پرانرژی و اجتماعی",
+        icon: "☀️",
+        tip: "پیش از کار جدی ۵ دقیقه با اشتیاق به خاطراتش گوش دهید؛ تمرین‌ها را به شکل بازی، تعامل دونفره یا نقش معلم اجرا کنید و از تحسین گرم و کلامی دریغ نکنید.",
+        redFlag: "تنها ماندن طولانی در اتاق، کارهای ساکت و تکراری بی‌هیجان و نادیده گرفته شدن."
+      },
+      S: {
+        name: "مدل «آرام و مهربان» (صبور و همدل)",
+        shortName: "آرام و مهربان",
+        icon: "🕊️",
+        tip: "کلید قلب او «امنیت، لحن مهربان و پیش‌بینی‌پذیری» است؛ ۵ تا ۱۰ دقیقه قبل از تغییر برنامه به او خبر دهید، عجله ندهید و در کارهای جدید ابتدا کنارش بمانید.",
+        redFlag: "لحن تند و فریاد، عجله دادن ناگهانی، تغییرات بی‌اطلاع و فضای پرتنش."
+      },
+      C: {
+        name: "مدل «دقیق و کارآگاه» (منظم و سؤال‌پرس)",
+        shortName: "دقیق و کارآگاه",
+        icon: "🔍",
+        tip: "دلیل و قوانین بازی را کوتاه و شفاف توضیح دهید، به او زمان فکر کردن بدهید و مدام برایش عادی‌سازی کنید که «اشتباه کردن بخشی از یادگیری است، نه شکست».",
+        redFlag: "قوانین مبهم یا ناعادلانه، جواب‌های بی‌منطق («چون من می‌گم») و ترس از خراب شدن کار."
+      }
+    };
+
+    const OLDER_QUESTIONS = [
+      { style: "D", text: "در بازی با هم‌سن‌وسال‌ها یا بچه‌های فامیل، معمولاً خودش دوست دارد نقش رهبر، کاپیتان یا تعیین‌کننده‌ی قوانین بازی را بر عهده بگیرد." },
+      { style: "I", text: "در جمع‌های جدید (پارک، مدرسه یا مهمانی) خیلی زود سر صحبت را باز می‌کند، دوست پیدا می‌کند و از تعریف کردن خاطره و شوخی کردن لذت می‌برد." },
+      { style: "S", text: "اهل دعوا و شلوغ‌کاری نیست؛ وقتی دوستش ناراحت می‌شود یا اتفاق غمگینی می‌افتد، واقعی همدلی می‌کند و معمولاً دنبال آرامش و صلح در جمع است." },
+      { style: "C", text: "مدام سؤال‌های «چرا؟» و «به چه دلیل؟» می‌پرسد، با جواب‌های بی‌منطق قانع نمی‌شود و به جزئیات ریزی دقت می‌کند که بقیه متوجهش نمی‌شوند." },
+      { style: "D", text: "از باختن در بازی‌ها و رقابت‌ها به شدت بدش می‌آید و خیلی سریع و قاطع درباره خواسته‌هایش تصمیم می‌گیرد (حوصله‌ی مقدمه‌چینی طولانی ندارد)." },
+      { style: "I", text: "تنها ماندن و انجام کارهای ساکت و تکراری خیلی زود حوصله‌اش را سر می‌برد؛ اما وقتی کار به شکل بازی، مسابقه یا تعامل دونفره باشد، پرانرژی و مشتاق می‌شود." },
+      { style: "S", text: "کارها را آرام، صبورانه و قدم‌به‌قدم انجام می‌دهد و از تغییرات ناگهانی برنامه، عجله دادن یا لحن تند خیلی زود دستپاچه می‌شود یا در لاک خودش می‌رود." },
+      { style: "C", text: "برایش خیلی مهم است که قوانین بازی دقیق و عادلانه رعایت شود و قبل از شروع یک کار جدید، دوست دارد بداند دقیقاً چطور و مرحله‌به‌مرحله باید انجامش دهد." },
+      { style: "D", text: "اگر با لحن دستوری و تحکمی از او کاری بخواهید، سریع مقاومت می‌کند و وارد بحث می‌شود؛ اما اگر کار را به شکل چالش یا حق انتخاب مطرح کنید، با انرژی جلو می‌رود." },
+      { style: "I", text: "دوست دارد دیده و شنیده شود؛ تحسین گرم و کلامی شما یا تعریف کردن از کارهایش در جمع، انگیزه‌اش را چند برابر می‌کند." },
+      { style: "S", text: "در موقعیت‌ها یا فعالیت‌های جدید، ابتدا ترجیح می‌دهد کنار شما یا یک فرد آشنا احساس امنیت کند و بعد کم‌کم و بدون فشار مستقل شود." },
+      { style: "C", text: "روی درست و تمیز انجام شدن کارش (مثل مشق، نقاشی یا کاردستی) حساس است و اگر اشتباهی بکند یا کارش خراب شود، خیلی کلافه یا کمال‌گرا می‌شود." }
+    ];
+
+    let selectedTrack = null; // 'young' or 'older'
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let answers = [];
+    let lastSummaryText = "";
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]).replace(/\./g, "٫");
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(el => el.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearIntroError() {
+      document.getElementById("intro-error").textContent = "";
+      document.getElementById("child-name").classList.remove("input-error");
+      document.getElementById("child-age").classList.remove("input-error");
+    }
+
+    function selectTrack(track) {
+      selectedTrack = track;
+      document.getElementById("track-btn-young").classList.toggle("selected", track === "young");
+      document.getElementById("track-btn-older").classList.toggle("selected", track === "older");
+      document.getElementById("intro-error").textContent = "";
+    }
+
+    function onAgeChange() {
+      clearIntroError();
+      const age = Number(document.getElementById("child-age").value);
+      if (age >= 3 && age <= 6) {
+        selectTrack("young");
+      } else if (age >= 7 && age <= 11) {
+        selectTrack("older");
+      }
+    }
+
+    function startQuiz() {
+      const nameEl = document.getElementById("child-name");
+      const ageEl = document.getElementById("child-age");
+      const errEl = document.getElementById("intro-error");
+
+      const childName = nameEl.value.trim();
+      const childAge = ageEl.value;
+
+      nameEl.classList.remove("input-error");
+      ageEl.classList.remove("input-error");
+
+      if (!childName && !childAge) {
+        nameEl.classList.add("input-error");
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً پیش از شروع، نام و سن دقیق فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!childName) {
+        nameEl.classList.add("input-error");
+        errEl.textContent = "لطفاً نام فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!childAge) {
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً سن دقیق فرزندتان (۳ تا ۱۱ سال) را انتخاب کنید.";
+        ageEl.focus();
+        return;
+      }
+      if (!selectedTrack) {
+        selectedTrack = Number(childAge) <= 6 ? "young" : "older";
+      }
+
+      activeQuestions = selectedTrack === "young" ? YOUNG_QUESTIONS : OLDER_QUESTIONS;
+      answers = new Array(activeQuestions.length).fill(null);
+      currentIndex = 0;
+
+      document.getElementById("active-track-pill").textContent =
+        selectedTrack === "young" ? "🌱 چک‌لیست خلق‌وخو (۳–۶ سال)" : "🤝 قلق ارتباطی-رفتاری (۷–۱۱ سال)";
+      document.getElementById("active-child-pill").textContent = `${childName} • ${toFa(childAge)} سال`;
+
+      renderQuestion();
+      showScreen("quiz-screen");
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIndex];
+      const num = currentIndex + 1;
+      const total = activeQuestions.length;
+      const pct = Math.round((num / total) * 100);
+
+      document.getElementById("progress-text").textContent = `سؤال ${toFa(num)} از ${toFa(total)}`;
+      document.getElementById("progress-percent").textContent = `${toFa(pct)}٪`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("q-badge").textContent = `سؤال ${toFa(num)}`;
+      document.getElementById("q-text").textContent = q.text;
+      document.getElementById("quiz-error").textContent = "";
+
+      const sel = answers[currentIndex];
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.getAttribute("data-val")) === sel);
+      });
+
+      document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
+      document.getElementById("next-btn").textContent =
+        currentIndex === total - 1 ? "مشاهده گزارش و قلق رفتاری ✅" : "سؤال بعدی ◀";
+    }
+
+    function selectOption(val) {
+      answers[currentIndex] = val;
+      document.getElementById("quiz-error").textContent = "";
+      document.querySelectorAll(".option-btn").forEach(btn => {
+        btn.classList.toggle("selected", Number(btn.getAttribute("data-val")) === val);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentIndex] === null) {
+        document.getElementById("quiz-error").textContent = "لطفاً پیش از ادامه، یکی از گزینه‌ها را انتخاب کنید.";
+        return;
+      }
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function getLevelInfo(avg) {
+      if (avg >= 3.8) return { key: "high", label: "بالا", cls: "high" };
+      if (avg >= 2.5) return { key: "mid", label: "متعادل", cls: "mid" };
+      return { key: "low", label: "کم / آرام‌تر", cls: "low" };
+    }
+
+    function showResults() {
+      const childName = document.getElementById("child-name").value.trim();
+      const childAge = document.getElementById("child-age").value;
+      const listEl = document.getElementById("scores-list");
+      listEl.innerHTML = "";
+
+      const chipsEl = document.getElementById("result-chips");
+      chipsEl.innerHTML = `
+        <span class="meta-chip">👤 نام فرزند: ${childName}</span>
+        <span class="meta-chip">🎂 سن: ${toFa(childAge)} سال</span>
+        <span class="meta-chip">${selectedTrack === "young" ? "🌱 مسیر ۳–۶ سال (خلق‌وخو)" : "🤝 مسیر ۷–۱۱ سال (قلق ارتباطی)"}</span>
+      `;
+
+      if (selectedTrack === "young") {
+        renderYoungResults(childName, childAge, listEl);
+      } else {
+        renderOlderResults(childName, childAge, listEl);
+      }
+
+      document.getElementById("copy-feedback").textContent = "";
+      showScreen("result-screen");
+    }
+
+    function renderYoungResults(childName, childAge, listEl) {
+      document.getElementById("result-title").textContent = "🌱 گزارش نیمرخ خلق‌وخو (تنظیمات اولیه سیستم عصبی)";
+
+      const sums = { energy: 0, adaptability: 0, persistence: 0, sensitivity: 0 };
+      activeQuestions.forEach((q, idx) => {
+        sums[q.dim] += answers[idx];
+      });
+
+      const order = ["energy", "adaptability", "persistence", "sensitivity"];
+      const items = order.map(key => {
+        const raw = sums[key]; // out of 15
+        const avg = Math.round((raw / 3) * 10) / 10; // out of 5
+        const rounded = Math.round(avg);
+        const lvl = getLevelInfo(avg);
+        const pct = Math.round((raw / 15) * 100);
+        return {
+          key,
+          name: YOUNG_DIMS[key].name,
+          icon: YOUNG_DIMS[key].icon,
+          raw,
+          avg,
+          rounded,
+          pct,
+          lvl,
+          tip: YOUNG_DIMS[key].tips[lvl.key]
+        };
+      });
+
+      // Highlight key notable traits
+      const highlights = [];
+      const energy = items.find(i => i.key === "energy");
+      const adapt = items.find(i => i.key === "adaptability");
+      const persist = items.find(i => i.key === "persistence");
+      const sens = items.find(i => i.key === "sensitivity");
+
+      if (energy.lvl.key === "high") highlights.push("موتور انرژی بالا");
+      else if (energy.lvl.key === "low") highlights.push("انرژی آرام");
+      else highlights.push("انرژی متعادل");
+
+      if (adapt.lvl.key === "low") highlights.push("نیازمند زمان گرم‌شدن در جمع جدید");
+      else if (adapt.lvl.key === "high") highlights.push("زودانطباق و کنجکاو");
+
+      if (persist.lvl.key === "high") highlights.push("سماجت و پیگیری بالا");
+      else if (persist.lvl.key === "low") highlights.push("نیازمند شروع از چالش‌های ساده");
+
+      if (sens.lvl.key === "high") highlights.push("حساس به شلوغی و تغییر ناگهانی");
+
+      document.getElementById("highlight-label").textContent = "✨ تصویر کلی خلق‌وخوی فرزند شما:";
+      document.getElementById("highlight-main").textContent = highlights.join(" • ");
+      document.getElementById("highlight-sub").textContent = "هر ۴ بُعد از مقیاس ۱ (خیلی کم) تا ۵ (خیلی زیاد) محاسبه شده است.";
+
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "score-item" + (item.lvl.key === "high" ? " is-top" : "");
+        const levelText = item.key === "adaptability" && item.lvl.key === "low" ? "کندانطباق" : item.lvl.label;
+        div.innerHTML = `
+          <div class="score-row">
+            <span>${item.icon} ${item.name}</span>
+            <div class="score-right">
+              <span class="level-tag ${item.lvl.cls}">${levelText}</span>
+              <span class="score-val">${toFa(item.avg)} از ۵</span>
+            </div>
+          </div>
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" style="width: ${item.pct}%"></div>
+          </div>
+          <div class="score-tip">💡 ${item.tip}</div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      const draftParts = [
+        `موتور انرژی ${energy.lvl.label} (${toFa(energy.avg)} از ۵)`,
+        `سرعت انطباق در محیط جدید ${adapt.lvl.key === "low" ? "کم و نیازمند زمان گرم‌شدن" : adapt.lvl.label} (${toFa(adapt.avg)} از ۵)`,
+        `سماجت و تحمل ناکامی ${persist.lvl.label} (${toFa(persist.avg)} از ۵)`,
+        `حساسیت به محیط و تغییر برنامه ${sens.lvl.label} (${toFa(sens.avg)} از ۵)`
+      ];
+      const draftSentence = `بر اساس چک‌لیست خلق‌وخو، ${childName} دارای ${draftParts.join("، ")} است.`;
+      document.getElementById("card-draft-text").textContent = draftSentence;
+
+      document.getElementById("science-note").innerHTML =
+        "<strong>یادآوری علمی:</strong> خلق‌وخو تنظیمات طبیعی و اولیه‌ی سیستم عصبی کودک است و به معنای «لوس بودن» یا «ضعف تربیتی» نیست. ما قرار نیست خلق‌وخوی کودک را به زور عوض کنیم، بلکه با شناخت آن، بهترین فضا و ریتم بازی و یادگیری را برایش می‌چینیم.";
+
+      const lines = [
+        "🌱 گزارش چک‌لیست خلق‌وخو (هفته اول دوره نقشه راه کشف استعداد کودک)",
+        `👤 نام فرزند: ${childName}`,
+        `🎂 سن: ${toFa(childAge)} سال (مسیر ۳ تا ۶ سال)`,
+        "— — — — —",
+        ...items.map(i => `${i.icon} ${i.name}: ${toFa(i.avg)} از ۵ (${i.key === "adaptability" && i.lvl.key === "low" ? "کندانطباق" : i.lvl.label})`),
+        "— — — — —",
+        `✨ جمع‌بندی کوتاه برای کارت قلق: ${highlights.join(" | ")}`
+      ];
+      lastSummaryText = lines.join("\n");
+    }
+
+    function renderOlderResults(childName, childAge, listEl) {
+      document.getElementById("result-title").textContent = "🤝 گزارش قلق ارتباطی-رفتاری (الهام‌گرفته از مدل دیسک)";
+
+      const sums = { D: 0, I: 0, S: 0, C: 0 };
+      activeQuestions.forEach((q, idx) => {
+        sums[q.style] += answers[idx];
+      });
+
+      const sorted = Object.keys(sums)
+        .map(key => ({
+          key,
+          name: OLDER_STYLES[key].name,
+          shortName: OLDER_STYLES[key].shortName,
+          icon: OLDER_STYLES[key].icon,
+          score: sums[key], // out of 15
+          pct: Math.round((sums[key] / 15) * 100),
+          tip: OLDER_STYLES[key].tip,
+          redFlag: OLDER_STYLES[key].redFlag
+        }))
+        .sort((a, b) => b.score - a.score);
+
+      const topScore = sorted[0].score;
+      const primaries = sorted.filter(x => x.score === topScore);
+      const secondary = sorted.find(x => x.score < topScore) || sorted[1];
+
+      document.getElementById("highlight-label").textContent = "🌟 قلق ارتباطی پررنگ‌تر فرزند شما در خانه و بازی:";
+      if (primaries.length === 1) {
+        document.getElementById("highlight-main").textContent = `${primaries[0].icon} ${primaries[0].name}`;
+        document.getElementById("highlight-sub").textContent =
+          `الگوی کمکی کنار آن: ${secondary.icon} ${secondary.shortName} (${toFa(secondary.score)} از ۱۵)`;
+      } else {
+        document.getElementById("highlight-main").textContent =
+          primaries.map(p => `${p.icon} ${p.shortName}`).join(" + ");
+        document.getElementById("highlight-sub").textContent =
+          "هر دو الگو به یک اندازه در رفتار روزمره‌ی فرزندتان پررنگ هستند (کاملاً طبیعی و رایج است).";
+      }
+
+      sorted.forEach((item, idx) => {
+        const isTop = item.score === topScore;
+        const badgeText = isTop ? "مدل پررنگ‌تر" : (idx === primaries.length ? "مدل کمکی" : "");
+        const div = document.createElement("div");
+        div.className = "score-item" + (isTop ? " is-top" : "");
+        div.innerHTML = `
+          <div class="score-row">
+            <span>${item.icon} ${item.name}</span>
+            <div class="score-right">
+              ${badgeText ? `<span class="level-tag ${isTop ? 'high' : 'mid'}">${badgeText}</span>` : ""}
+              <span class="score-val">${toFa(item.score)} از ۱۵ (${toFa(item.pct)}٪)</span>
+            </div>
+          </div>
+          <div class="score-bar-bg">
+            <div class="score-bar-fill" style="width: ${item.pct}%"></div>
+          </div>
+          <div class="score-tip">🔑 <strong>قلق ارتباط:</strong> ${item.tip}</div>
+        `;
+        listEl.appendChild(div);
+      });
+
+      const primaryNames = primaries.map(p => `«${p.shortName}»`).join(" و ");
+      const redFlags = primaries.map(p => p.redFlag).join(" / ");
+      const draftSentence =
+        primaries.length === 1
+          ? `مدل ارتباطی اصلی ${childName}، ${primaryNames} با رگه‌هایی از «${secondary.shortName}» است. مهم‌ترین خط قرمزهای کلافگی او: ${redFlags}`
+          : `مدل ارتباطی ${childName} ترکیبی متعادل از ${primaryNames} است. مهم‌ترین خط قرمزهای کلافگی او: ${redFlags}`;
+      document.getElementById("card-draft-text").textContent = draftSentence;
+
+      document.getElementById("science-note").innerHTML =
+        "<strong>یادآوری علمی مهم:</strong> کودکان ۷ تا ۱۱ سال هنوز در حال رشد هستند و «تیپ شخصیتی ثابت و مادام‌العمر» ندارند. این خروجی صرفاً یک <strong>زبان ساده برای شناخت قلق ارتباطی امروز</strong> فرزندتان در خانه و بازی با هم‌سالان است؛ نه برچسب دائمی روی شخصیت او.";
+
+      const lines = [
+        "🤝 گزارش چک‌لیست قلق ارتباطی-رفتاری (هفته اول دوره نقشه راه کشف استعداد کودک)",
+        `👤 نام فرزند: ${childName}`,
+        `🎂 سن: ${toFa(childAge)} سال (مسیر ۷ تا ۱۱ سال • الهام‌گرفته از مدل دیسک)`,
+        "— — — — —",
+        ...sorted.map(i => `${i.icon} ${i.name}: ${toFa(i.score)} از ۱۵ (${toFa(i.pct)}٪)`),
+        "— — — — —",
+        `🌟 الگوی پررنگ‌تر: ${primaries.map(p => p.shortName).join(" + ")}` +
+          (primaries.length === 1 ? ` | الگوی کمکی: ${secondary.shortName}` : "")
+      ];
+      lastSummaryText = lines.join("\n");
+    }
+
+    function copyResults() {
+      const fb = document.getElementById("copy-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastSummaryText).then(() => {
+          fb.textContent = "✅ متن کامل گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» بفرستید.";
+        }).catch(() => fallbackCopy(fb));
+      } else {
+        fallbackCopy(fb);
+      }
+    }
+
+    function fallbackCopy(fb) {
+      const ta = document.createElement("textarea");
+      ta.value = lastSummaryText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        fb.textContent = "✅ متن کامل گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» بفرستید.";
+      } catch (e) {
+        fb.textContent = "لطفاً از صفحه نتیجه اسکرین‌شات بگیرید و برای ادمین ارسال کنید.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function restartQuiz() {
+      currentIndex = 0;
+      answers = [];
+      showScreen("intro-screen");
+    }
+  </script>
+</body>
+</html>

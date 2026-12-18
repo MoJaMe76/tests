@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون سنجش هوش کلامی-زبانی کودک (۱۰ سؤال معتبر) | هفته دوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e6f78;
+      --primary-dark: #15535a;
+      --primary-light: #e7f4f5;
+      --accent: #f29f05;
+      --accent-dark: #d98a00;
+      --accent-light: #fff6e5;
+      --bg: #f6f9fa;
+      --card: #ffffff;
+      --text: #1f2d3d;
+      --muted: #5c6f7e;
+      --border: #dfeaee;
+      --success: #248f59;
+      --success-bg: #eaf8f0;
+      --warn-bg: #fff8eb;
+      --danger: #c83e3e;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(24, 58, 72, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(155deg, #ebf5f6 0%, #f9fbfc 52%, #fff8ec 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      line-height: 1.8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 8px auto 24px;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 24px 22px 20px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .top-banner p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .content { padding: 22px; }
+
+    .screen { display: none; animation: fadeIn 0.28s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .info-box.warn {
+      background: var(--warn-bg);
+      border-right-color: var(--accent);
+    }
+
+    .info-box.success {
+      background: var(--success-bg);
+      border-right-color: var(--success);
+    }
+
+    .info-box h2 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .info-box.warn h2 { color: #9c6200; }
+    .info-box.success h2 { color: #1b6d43; }
+
+    .guide-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-right: 22px;
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+
+    .guide-list li::before {
+      content: "✔";
+      position: absolute;
+      right: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .warn .guide-list li::before { color: #c97d00; }
+    .success .guide-list li::before { color: var(--success); }
+
+    .child-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 12px;
+    }
+
+    @media (max-width: 480px) {
+      .child-info-grid { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+      .top-banner h1 { font-size: 1.2rem; }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .req { color: var(--danger); font-weight: 800; }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .input-group input.input-error,
+    .input-group select.input-error {
+      border-color: var(--danger);
+      background: #fff7f7;
+    }
+
+    .age-mode-banner {
+      display: none;
+      background: #f0f9fa;
+      border: 1.5px solid #b8dde1;
+      border-radius: 13px;
+      padding: 12px 15px;
+      font-size: 0.88rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .age-mode-banner.show { display: block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(30, 111, 120, 0.24);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #edf3f5;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #dfe9ec; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(242, 159, 5, 0.26);
+    }
+
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    /* Quiz Screen */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pillar-pill {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #a66900;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e9f0f2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #2ba39c 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .question-card {
+      background: #fafcfd;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-text {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+      line-height: 1.85;
+    }
+
+    .question-example {
+      font-size: 0.87rem;
+      color: var(--muted);
+      background: #fff;
+      border-right: 3px solid #9ccad0;
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 14px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      text-align: right;
+      background: #fff;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 15px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .option-btn:hover {
+      border-color: #8cc2c8;
+      background: #f6fbfc;
+    }
+
+    .option-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      box-shadow: 0 0 0 3px rgba(30, 111, 120, 0.14);
+    }
+
+    .opt-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .opt-radio {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #b5cad1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .opt-radio {
+      border-color: var(--primary);
+      background: var(--primary);
+    }
+
+    .option-btn.selected .opt-radio::after {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #fff;
+    }
+
+    .opt-score-tag {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: #f1f6f8;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .option-btn.selected .opt-score-tag {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .error-msg {
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--danger);
+      min-height: 24px;
+      margin-bottom: 10px;
+    }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+
+    /* Report Screen */
+    .result-hero {
+      background: linear-gradient(135deg, #fff9ec 0%, #fff0d1 100%);
+      border: 1.5px solid #f5cc7a;
+      border-radius: 18px;
+      padding: 20px 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .score-ring-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .score-circle {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      background: conic-gradient(var(--primary) calc(var(--pct) * 1%), #e9e2d2 0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(30, 111, 120, 0.16);
+    }
+
+    .score-circle-inner {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.3;
+    }
+
+    .score-pct {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .score-raw {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .result-level {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .summary-metrics {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .metric-chip {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid #efd293;
+      border-radius: 999px;
+      padding: 4px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .section-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin: 18px 0 10px;
+    }
+
+    .pillar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pillar-item {
+      background: #fafcfd;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+    }
+
+    .pillar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 8px;
+    }
+
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 9px;
+      background: #e6eef0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #37b2a8 100%);
+      border-radius: 999px;
+    }
+
+    .admin-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .admin-box h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .admin-box p {
+      font-size: 0.89rem;
+      margin-bottom: 12px;
+    }
+
+    .copy-feedback {
+      font-size: 0.86rem;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <span class="badge">دوره ۵ هفته‌ای کشف استعداد کودک • هفته دوم (۳ تا ۱۱ سال)</span>
+      <h1>🗣️ آزمون سنجش هوش کلامی-زبانی</h1>
+      <p>ارزیابی رفتارمحور ۱۰ سؤالی بر پایه ۴ موتور هوش کلامی (گاردنر / MIDAS)</p>
+    </div>
+
+    <div class="content">
+      <!-- صفحه ۱: شروع و اطلاعات کودک -->
+      <section id="intro-screen" class="screen active">
+        <div class="info-box">
+          <h2>📌 پیش از شروع به این ۳ نکته دقت کنید</h2>
+          <ul class="guide-list">
+            <li>این آزمون ۱۰ سؤال معتبر و رفتارمحور از <strong>۴ موتور اصلی هوش کلامی-زبانی</strong> است (قصه‌پردازی، غنای واژگان، ساختار و خلاصه‌گویی، قدرت بیان و اقناع) و صرفاً به <strong>پرحرف بودن یا برون‌گرایی</strong> بستگی ندارد.</li>
+            <li>اگر فرزندتان در مهمانی‌ها کم‌حرف یا خجالتی است، ملاک پاسخ‌دهی شما رفتارش در <strong>فضای امن خانه</strong> و خلال ماه‌های اخیر باشد (نه صرفاً جمع‌های شلوغ یا آرزوی شخصی).</li>
+            <li>در پایان، <strong>نمره، درصد، نمودار ۴ موتور هوش کلامی، تحلیل سطح و پیشنهاد بازی‌های رایگان در خانه</strong> دقیقاً متناسب با سن فرزندتان نمایش داده می‌شود.</li>
+          </ul>
+        </div>
+
+        <div class="child-info-grid">
+          <div class="input-group">
+            <label for="child-name">نام فرزند <span class="req">*</span> (الزامی)</label>
+            <input type="text" id="child-name" required placeholder="مثلاً: آرش / سارا" oninput="clearIntroError()" />
+          </div>
+          <div class="input-group">
+            <label for="child-age">سن دقیق فرزند <span class="req">*</span> (الزامی)</label>
+            <select id="child-age" required onchange="onAgeChange()">
+              <option value="" selected disabled>سن فرزند را انتخاب کنید...</option>
+              <option value="3">۳ سال</option>
+              <option value="4">۴ سال</option>
+              <option value="5">۵ سال</option>
+              <option value="6">۶ سال</option>
+              <option value="7">۷ سال</option>
+              <option value="8">۸ سال</option>
+              <option value="9">۹ سال</option>
+              <option value="10">۱۰ سال</option>
+              <option value="11">۱۱ سال</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="age-mode-banner" class="age-mode-banner"></div>
+        <div id="intro-error" class="error-msg"></div>
+
+        <button type="button" class="btn btn-primary" onclick="startQuiz()">شروع آزمون ۱۰ سؤالی ◀</button>
+      </section>
+
+      <!-- صفحه ۲: سؤالات -->
+      <section id="quiz-screen" class="screen">
+        <div class="progress-header">
+          <span id="pillar-pill" class="pillar-pill">قصه‌پردازی</span>
+          <span id="progress-text">سؤال ۱ از ۱۰</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div class="question-card">
+          <div id="question-text" class="question-text"></div>
+          <div id="question-example" class="question-example"></div>
+        </div>
+
+        <div id="options-list" class="options-list"></div>
+        <div id="quiz-error" class="error-msg"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" id="prev-btn" onclick="prevQuestion()">قبلی</button>
+          <button type="button" class="btn btn-primary" id="next-btn" onclick="nextQuestion()">سؤال بعدی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه ۳: نتیجه و کارنامه -->
+      <section id="result-screen" class="screen">
+        <div class="result-hero">
+          <div class="score-ring-wrap">
+            <div id="score-circle" class="score-circle" style="--pct:0">
+              <div class="score-circle-inner">
+                <span id="score-pct" class="score-pct">۰٪</span>
+                <span id="score-raw" class="score-raw">۰ از ۴۰</span>
+              </div>
+            </div>
+          </div>
+          <div id="result-level" class="result-level"></div>
+          <div class="summary-metrics">
+            <span id="metric-name" class="metric-chip"></span>
+            <span id="metric-age" class="metric-chip"></span>
+            <span id="metric-mode" class="metric-chip"></span>
+          </div>
+        </div>
+
+        <div id="result-interpretation" class="info-box"></div>
+
+        <div class="section-title">📊 تحلیل تفکیکی ۴ موتور هوش کلامی-زبانی</div>
+        <div id="pillar-breakdown" class="pillar-list"></div>
+
+        <div id="home-tips-box" class="info-box success"></div>
+        <div id="care-note-box" class="info-box warn"></div>
+
+        <div class="admin-box">
+          <h3>📩 ذخیره نتیجه یا ارسال به ادمین</h3>
+          <p>
+            می‌توانید خلاصه کامل کارنامه را با یک لمس کپی کنید و برای ثبت در پرونده هفته دوم به <strong>ادمین کانال «آینده من»</strong> ارسال نمایید یا در دفترچه خودتان نگه دارید.
+          </p>
+          <button type="button" class="btn btn-accent" onclick="copyReport()">
+            📋 کپی متن کامل نتیجه
+          </button>
+          <div id="copy-feedback" class="copy-feedback"></div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="restartQuiz()">اجرای مجدد آزمون ↻</button>
+
+        <p class="footer-note">
+          یادآوری علمی: نمره این پرسشنامه یک سرنخ ساختاریافته از وضعیت فعلی هوش کلامی-زبانی است. در سنین ۳ تا ۱۱ سال، در صورت هرگونه تفاوت میان نمره پرسشنامه و عملکرد کودک در بازی‌های عملی هفته دوم، وزن اصلی همواره با «مشاهده واقعی در بازی» است.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "pillar": "story", "pillarLabel": "قصه‌پردازی و تصویرسازی", "text": "وقتی می‌خواهد یک اتفاق روزمره (مثل ماجرای مهد، مدرسه، پارک یا کارتون) را تعریف کند، خشک و کوتاه نمی‌گوید؛ با جزئیات، لحن زنده و آب‌وتاب طوری تعریف می‌کند که شنونده صحنه را جلوی چشمش می‌بیند.", "example": "مثلاً به‌جای «رفتیم پارک، خوب بود» ماجرا را با جزئیات بامزه، تغییر صدا یا دیالوگ شخصیت‌ها برایتان تعریف می‌کند."}, {"id": 2, "pillar": "story", "pillarLabel": "قصه‌پردازی و تصویرسازی", "text": "از شنیدن یا خواندن قصه، ساختن داستان‌های تخیلی، تغییر دادن پایان قصه‌ها یا گفت‌وگوسازی برای اسباب‌بازی‌ها و شخصیت‌ها لذت عمیقی می‌برد.", "example": "مثلاً وسط کتاب خواندن پایان قصه را خودش عوض می‌کند، یا در سنین بالاتر از ساخت داستان کوتاه، کمیک یا قصه‌سازی نوبتی ذوق می‌کند."}, {"id": 3, "pillar": "story", "pillarLabel": "قصه‌پردازی و تصویرسازی", "text": "حافظه‌ی کلامی قوی دارد و دیالوگ کارتون‌ها، شعرها، جملات خاص کتاب‌ها یا حرف‌هایی را که مدت‌ها قبل از اطرافیان شنیده، دقیق و با همان لحن به خاطر می‌سپارد.", "example": "مثلاً جمله‌ای که دو هفته پیش در مهمانی یا کارتونی شنیده را کلمه‌به‌کلمه و با همان حالت صدا تکرار می‌کند."}, {"id": 4, "pillar": "vocab", "pillarLabel": "غنای واژگان و بازی با کلمات", "text": "نسبت به هم‌سن‌وسال‌هایش دایره‌ی لغات غنی‌تر و دقیق‌تری دارد و گاهی واژه‌ها یا تعبیرهایی به کار می‌برد که باعث تعجب بزرگ‌ترها می‌شود.", "example": "مثلاً به‌جای تکرار یک کلمه ساده (مثل «خوب» یا «بزرگ»)، از کلمات دقیق‌تر و متنوع‌تر یا عبارات جالب استفاده می‌کند."}, {"id": 5, "pillar": "vocab", "pillarLabel": "غنای واژگان و بازی با کلمات", "text": "درباره‌ی معنای کلمات جدیدی که در صحبت بزرگ‌ترها، کتاب یا کارتون می‌شنود کنجکاو است و می‌پرسد این کلمه یعنی چه یا چرا به آن این اسم را گذاشته‌اند.", "example": "مثلاً وسط کارتون یا گفت‌وگو می‌پرسد: «مامان، حوصله یعنی چی؟» یا «چرا به این می‌گن پیچ‌گوشتی؟»"}, {"id": 6, "pillar": "vocab", "pillarLabel": "غنای واژگان و بازی با کلمات", "text": "از بازی با کلمات، قافیه‌سازی، شعرهای بامزه، معماهای کلامی، لطیفه‌ها یا شوخی‌های لفظیِ متناسب با سنش واقعاً لذت می‌برد و آن‌ها را سریع می‌گیرد.", "example": "مثلاً در ۳ تا ۶ سال از قافیه و کلمات من‌درآوردی بامزه می‌خندد و در ۷ تا ۱۱ سال عاشق چیستان، مشاعره، جدول کلمات و شوخی‌های کلامی است."}, {"id": 7, "pillar": "structure", "pillarLabel": "درک سریع، ساختار و خلاصه‌گویی", "text": "منظور حرف‌ها و توضیحات شما را خیلی سریع می‌گیرد و هنگام تعریف کردن یک ماجرا یا فیلم، می‌تواند با نظم و سر و ته مشخص، اصل مطلب را منتقل یا خلاصه کند.", "example": "مثلاً هنوز جمله‌تان تمام نشده متوجه منظور می‌شود، یا می‌تواند یک کارتون و داستان را بدون گم کردن خط اصلی، مرتب و سرراست خلاصه کند."}, {"id": 8, "pillar": "structure", "pillarLabel": "درک سریع، ساختار و خلاصه‌گویی", "text": "نسبت به دنیای کتاب، کلمات و یادگیری زبان کشش طبیعی دارد (در ۳ تا ۶ سال با کتاب‌های مصور و قصه‌های صوتی؛ و در ۷ تا ۱۱ سال با مطالعه آزاد، نوشتن یا زبان دوم).", "example": "مثلاً کتاب داستان، مجله، قصه‌ی صوتی، نوشتن خاطره و فهرست، یا یادگیری کلمات زبان خارجی برایش جذاب و شیرین است."}, {"id": 9, "pillar": "persuade", "pillarLabel": "قدرت بیان، اقناع و بداهه‌گویی", "text": "در فضای امن خانه، برای گرفتن اجازه، بیان خواسته یا دفاع از نظرش، با دلیل‌چینی و انتخاب کلمات حساب‌شده خیلی خوب دیگران را متقاعد می‌کند.", "example": "مثلاً وقتی می‌خواهد نیم ساعت بیشتر بیدار بماند یا وسیله‌ای بخرد، به‌جای فقط گریه و جیغ، چنان دلیل و استدلال می‌چیند که گاهی لبخند می‌زنید و کم می‌آورید."}, {"id": 10, "pillar": "persuade", "pillarLabel": "قدرت بیان، اقناع و بداهه‌گویی", "text": "سرعت واکنش کلامی (بداهه‌گویی و پاسخ‌دهی در لحظه) خوبی دارد و در توضیح دادن یک بازی، درس یا موضوع برای دیگران توانمند و اثرگذار عمل می‌کند.", "example": "مثلاً در لحظه پاسخ دقیق و بامزه‌ای پیدا می‌کند، یا با ذوق و شفافیت نقش «معلم» و توضیح‌دهنده را برای شما یا خواهر و برادرش بازی می‌کند."}];
+
+    const SCALE_OPTIONS = [
+      { value: 0, label: "اصلاً یا به‌ندرت", sub: "۰ امتیاز" },
+      { value: 1, label: "کم (بعضی وقت‌ها)", sub: "۱ امتیاز" },
+      { value: 2, label: "متوسط (گاهی اوقات)", sub: "۲ امتیاز" },
+      { value: 3, label: "زیاد (اغلب اوقات)", sub: "۳ امتیاز" },
+      { value: 4, label: "خیلی زیاد (تقریباً همیشه)", sub: "۴ امتیاز" }
+    ];
+
+    const PILLAR_META = {
+      story:     { name: "قصه‌پردازی، تصویرسازی و حافظه کلامی", max: 12 },
+      vocab:     { name: "غنای واژگان، حساسیت به معنا و بازی با کلمات", max: 12 },
+      structure: { name: "درک سریع، ساختار، خلاصه‌گویی و انس با کتاب", max: 8 },
+      persuade:  { name: "قدرت بیان، اقناع و بداهه‌گویی", max: 8 }
+    };
+
+    let currentIdx = 0;
+    let answers = new Array(QUESTIONS.length).fill(null);
+    let lastReportText = "";
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function clearIntroError() {
+      document.getElementById("intro-error").textContent = "";
+      document.getElementById("child-name").classList.remove("input-error");
+      document.getElementById("child-age").classList.remove("input-error");
+    }
+
+    function onAgeChange() {
+      clearIntroError();
+      const age = Number(document.getElementById("child-age").value);
+      const banner = document.getElementById("age-mode-banner");
+      if (!age) {
+        banner.classList.remove("show");
+        return;
+      }
+      if (age <= 6) {
+        banner.innerHTML = "<strong>👶 شیوه تکمیل (ویژه ۳ تا ۶ سال):</strong> این ۱۰ سؤال را <strong>صرفاً شما والدین</strong> بر اساس مشاهدات واقعی ماه‌های اخیر در فضای امن خانه، بازی و قصه‌گویی شفاهی تکمیل کنید.";
+      } else {
+        banner.innerHTML = "<strong>🧒 شیوه تکمیل مشارکتی (ویژه ۷ تا ۱۱ سال):</strong> کنار فرزندتان بنشینید؛ هر سؤال را با زبان ساده برایش بخوانید، <strong>ابتدا نظر خودش را بپرسید</strong> و سپس با همفکری گزینه نزدیک‌تر به واقعیت را انتخاب کنید.";
+      }
+      banner.classList.add("show");
+    }
+
+    function startQuiz() {
+      const nameEl = document.getElementById("child-name");
+      const ageEl = document.getElementById("child-age");
+      const errEl = document.getElementById("intro-error");
+      const nameVal = nameEl.value.trim();
+      const ageVal = ageEl.value;
+
+      nameEl.classList.remove("input-error");
+      ageEl.classList.remove("input-error");
+
+      if (!nameVal && !ageVal) {
+        nameEl.classList.add("input-error");
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً پیش از شروع، نام و سن دقیق فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!nameVal) {
+        nameEl.classList.add("input-error");
+        errEl.textContent = "لطفاً نام فرزندتان را وارد کنید.";
+        nameEl.focus();
+        return;
+      }
+      if (!ageVal) {
+        ageEl.classList.add("input-error");
+        errEl.textContent = "لطفاً سن دقیق فرزندتان (۳ تا ۱۱ سال) را انتخاب کنید.";
+        ageEl.focus();
+        return;
+      }
+
+      errEl.textContent = "";
+      currentIdx = 0;
+      answers = new Array(QUESTIONS.length).fill(null);
+      renderQuestion();
+      showScreen("quiz-screen");
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIdx];
+      const total = QUESTIONS.length;
+      const num = currentIdx + 1;
+      const pct = Math.round((num / total) * 100);
+
+      document.getElementById("pillar-pill").textContent = `موتور: ${q.pillarLabel}`;
+      document.getElementById("progress-text").textContent = `سؤال ${toFa(num)} از ${toFa(total)}`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("question-text").textContent = `${toFa(num)}. ${q.text}`;
+      document.getElementById("question-example").textContent = q.example;
+      document.getElementById("quiz-error").textContent = "";
+
+      const list = document.getElementById("options-list");
+      list.innerHTML = "";
+      SCALE_OPTIONS.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn" + (answers[currentIdx] === opt.value ? " selected" : "");
+        btn.innerHTML = `
+          <span class="opt-left">
+            <span class="opt-radio"></span>
+            <span>${opt.label}</span>
+          </span>
+          <span class="opt-score-tag">${opt.sub}</span>
+        `;
+        btn.onclick = () => selectOption(opt.value);
+        list.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").style.visibility = currentIdx === 0 ? "hidden" : "visible";
+      document.getElementById("next-btn").textContent =
+        currentIdx === total - 1 ? "مشاهده نتیجه و کارنامه 📊" : "سؤال بعدی ◀";
+    }
+
+    function selectOption(val) {
+      answers[currentIdx] = val;
+      document.getElementById("quiz-error").textContent = "";
+      document.querySelectorAll("#options-list .option-btn").forEach((el, idx) => {
+        el.classList.toggle("selected", SCALE_OPTIONS[idx].value === val);
+      });
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (answers[currentIdx] === null) {
+        document.getElementById("quiz-error").textContent = "لطفاً یک گزینه را انتخاب کنید و سپس ادامه دهید.";
+        return;
+      }
+      if (currentIdx < QUESTIONS.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      const childName = document.getElementById("child-name").value.trim();
+      const age = Number(document.getElementById("child-age").value);
+      const isYoung = age <= 6;
+      const ageBandLabel = isYoung ? "بازه ۳ تا ۶ سال (تکمیل والدین)" : "بازه ۷ تا ۱۱ سال (تکمیل مشارکتی)";
+
+      const pillarScores = { story: 0, vocab: 0, structure: 0, persuade: 0 };
+      let total = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const sc = answers[idx];
+        total += sc;
+        pillarScores[q.pillar] += sc;
+      });
+
+      const pct = Math.round((total / 40) * 100);
+
+      let levelTitle = "";
+      let interpHtml = "";
+      let careHtml = "";
+
+      if (pct >= 80) {
+        levelTitle = "🌟 بسیار پررنگ (کاندیدای جدیِ یکی از دو بالِ پرواز)";
+        interpHtml = `<h2>تحلیل نتیجه هوش کلامی-زبانی</h2>
+          <p>چراغ <strong>هوش کلامی-زبانی</strong> در ذهن ${childName} بسیار روشن و پویاست! او به‌طور طبیعی با کلمات فکر می‌کند، داستان می‌سازد، منظورها را سریع می‌گیرد و قدرت بیان و اقناع چشمگیری دارد. اگر در بازی کلامی هفته دوم هم همین اشتیاق و غرق‌شدن را دیدید، این هوش یکی از <strong>نقاط طلایی</strong> فرزندتان خواهد بود.</p>`;
+        careHtml = isYoung
+          ? `<h2>⚠️ دو نکته مهم در مدیریت این نقطه قوت (۳ تا ۶ سال)</h2>
+            <ul class="guide-list">
+              <li><strong>قصه‌بافی خلاقانه را با دروغگویی اشتباه نگیرید:</strong> اگر ماجراهای تخیلی با آب‌وتاب تعریف می‌کند، سرزنشش نکنید؛ با لبخند بگویید «چه قصه‌ی باحالی ساختی! حالا بگو توی دنیای واقعی امروز چی شد؟»</li>
+              <li><strong>تریبون امن + تمرین گوش دادن:</strong> روزی چند دقیقه با تمرکز کامل شنونده‌اش باشید و در کنار حرف زدن، نوبت‌گیری و گوش دادن به حرف دیگران را در بازی تمرین کنید.</li>
+            </ul>`
+          : `<h2>⚠️ دو نکته مهم در مدیریت این نقطه قوت (۷ تا ۱۱ سال)</h2>
+            <ul class="guide-list">
+              <li><strong>حاضرجوابی را هدایت کنید، نه سرکوب:</strong> بین «توانایی استدلال و مذاکره» با «لحن محترمانه» مرز بگذارید تا ادب را یاد بگیرد ولی قدرت اقناع و بیانش نسوزد.</li>
+              <li><strong>عمق و گوش دادن فعال را کنار بیان بگذارید:</strong> در کنار تشویق به روایت و نوشتن آزاد، مهارت گوش دادن تا پایان حرف دیگران و پرهیز از پرگویی یک‌طرفه را هم پرورش دهید.</li>
+            </ul>`;
+      } else if (pct >= 60) {
+        levelTitle = "✨ قوی و فعال (ظرفیت بالا برای شکوفایی)";
+        interpHtml = `<h2>تحلیل نتیجه هوش کلامی-زبانی</h2>
+          <p>فرزندتان (${childName}) در حوزه‌ی <strong>بیان، واژگان، قصه‌پردازی و درک کلامی</strong> توانمندی خوب و بالاتر از متوسط نشان داده است. با دادن تریبون امن در خانه و بازی‌های کلامی کوتاه و بدون فشار، این هوش می‌تواند به‌سرعت شکوفا شود و به یکی از ابزارهای بسیار قدرتمند او در یادگیری و ارتباط تبدیل گردد.</p>`;
+        careHtml = `<h2>💡 نکته کلیدی برای والدین</h2>
+          <ul class="guide-list">
+            <li><strong>به کیفیت بیان توجه کنید نه فقط پرحرفی:</strong> انسجام داستان، انتخاب کلمات دقیق و اثرگذاری بر شنونده معیار واقعی رشد کلامی است.</li>
+            <li><strong>اتصال به کارت قلق هفته اول:</strong> اگر فرزندتان درون‌گرا یا محتاط است، مهارت کلامی‌اش را در خلوت امن خانه و با کتاب و گفت‌وگوی دونفره بسنجید و رشد دهید، نه با اجبار به اجرا در مهمانی.</li>
+          </ul>`;
+      } else if (pct >= 40) {
+        levelTitle = "✅ متعادل و در حال رشد";
+        interpHtml = `<h2>تحلیل نتیجه هوش کلامی-زبانی</h2>
+          <p>هوش کلامی-زبانی در ${childName} در سطح <strong>متعادل و طبیعی</strong> قرار دارد. این یعنی در ارتباط روزمره عملکرد قابل قبولی دارد، اما احتمالاً یک یا دو هوش دیگر (مثل منطقی، فضایی، بدنی، موسیقایی یا طبیعت‌گرا) موتور اصلی پروازش هستند. حتماً نتیجه را در کنار بقیه هوش‌ها و «کارت قلق» هفته اول بررسی کنید.</p>`;
+        careHtml = `<h2>💡 نکته کلیدی برای والدین</h2>
+          <ul class="guide-list">
+            <li><strong>کم‌حرفی در جمع مساوی ضعف کلامی نیست:</strong> ممکن است کودک برای گرم شدن به زمان نیاز داشته باشد؛ هرگز در جمع به او برچسب «خجالتی» یا «کم‌حرف» نزنید.</li>
+            <li>گفت‌وگوهای صمیمی ۵ دقیقه‌ای بدون قضاوت و قصه‌خوانی مشترک، بهترین و کم‌فشارترین سوخت برای رشد تدریجی این هوش است.</li>
+          </ul>`;
+      } else {
+        levelTitle = "🌱 غیرغالب در حال حاضر (سبد مهارت‌های حمایتی)";
+        interpHtml = `<h2>تحلیل نتیجه هوش کلامی-زبانی</h2>
+          <p>در حال حاضر، هوش کلامی-زبانی جزو دو بالِ اصلی پروازِ ${childName} نیست — و این <strong>کاملاً طبیعی و سالم</strong> است! یادتان باشد هوش کلامی فقط ۱ هوش از ۸ هوش انسان است. انرژی اصلی شما باید روی <strong>دو هوش برترِ</strong> خودش باشد و این بخش را بدون فشار و مقایسه، فقط به‌عنوان یک مهارت حمایتی مهم برای زندگی و مدرسه با بازی‌های شاد تقویت کنید.</p>`;
+        careHtml = `<h2>💡 ترفند طلایی حمایت بدون استرس</h2>
+          <ul class="guide-list">
+            <li><strong>از پلِ علایق خودش حرف بکشید:</strong> درباره موضوعاتی که واقعاً عاشقش است (لگو، فوتبال، حیوانات، نقاشی) با او گفت‌وگو کنید تا حرف زدن برایش شیرین و بدون فشار شود.</li>
+            <li><strong>مرز تخصصی:</strong> اگر کنار نمره پایین، چالش‌های پایدار در تلفظ، تکلم، درک شنیداری یا خواندن و نوشتن می‌بینید، مشورت با گفتاردرمانگر یا روان‌شناس کودک می‌تواند خیلی زود و علمی راهنمای شما باشد.</li>
+          </ul>`;
+      }
+
+      const tipsHtml = isYoung
+        ? `<h2>🎯 ۳ بازی رایگان تقویت در خانه (ویژه ${toFa(age)} سال — بدون نوشتن)</h2>
+           <ul class="guide-list">
+             <li><strong>واژه‌ی جدید امروز:</strong> هر روز یک کلمه‌ی دقیق و زیبا را طبیعی وارد گفت‌وگو کنید (مثلاً «غول‌پیکر» یا «ذوق‌زده») و از او بخواهید در یک جمله‌ی بامزه به کارش ببرد.</li>
+             <li><strong>مجری جلوی آینه (روزی ۳ دقیقه):</strong> کنار آینه بایستید تا مثل مجری کودک، اتفاقات پارک یا روش مسواک زدن را با لحن زنده تعریف کند.</li>
+             <li><strong>قصه‌سازی با ۳ وسیله‌ی تصادفی و پایان جدید:</strong> ۳ وسیله بی‌ربط اتاق (مثلاً قاشق، بالش، ساعت) را کنار هم بگذارید و قصه‌ی بامزه بسازید، یا شب‌ها پایان قصه‌ی کتاب را به سلیقه‌ی خودش عوض کنید.</li>
+           </ul>`
+        : `<h2>🎯 ۳ تمرین رایگان تقویت در خانه (ویژه ${toFa(age)} سال)</h2>
+           <ul class="guide-list">
+             <li><strong>چالش خلاصه‌گویی «فیلم ۹۰ دقیقه‌ای در ۹۰ ثانیه»:</strong> بعد از دیدن فیلم یا خواندن کتاب، بخواهید کل اصل ماجرا را در یک دقیقه یا ۳ جمله‌ی منظم تعریف کند.</li>
+             <li><strong>داستان‌سازی زنجیره‌ای و واژه‌سازی:</strong> نوبتی جمله‌های یک داستان عجیب را ادامه دهید، یا با حروف یک کلمه‌ی طولانی (مثل «کتابخانه») در ۲ دقیقه کلمات جدید بسازید و معمای کلامی طرح کنید.</li>
+             <li><strong>معلم ۵ دقیقه‌ای (و دفترچه آزاد بدون نمره):</strong> بخواهید یک بازی یا موضوع بلدشده را در ۵ دقیقه به شما آموزش دهد؛ و یک دفترچه‌ی آزاد بدون ایرادگیری املایی برای نوشتن خاطره یا داستان کوتاه در اختیارش بگذارید.</li>
+           </ul>`;
+
+      document.getElementById("score-circle").style.setProperty("--pct", pct);
+      document.getElementById("score-pct").textContent = `${toFa(pct)}٪`;
+      document.getElementById("score-raw").textContent = `${toFa(total)} از ۴۰`;
+      document.getElementById("result-level").textContent = levelTitle;
+      document.getElementById("metric-name").textContent = `نام فرزند: ${childName}`;
+      document.getElementById("metric-age").textContent = `سن: ${toFa(age)} سال`;
+      document.getElementById("metric-mode").textContent = isYoung ? "تکمیل والدین" : "تکمیل مشارکتی";
+      document.getElementById("result-interpretation").innerHTML = interpHtml;
+      document.getElementById("home-tips-box").innerHTML = tipsHtml;
+      document.getElementById("care-note-box").innerHTML = careHtml;
+
+      const breakdownHtml = Object.keys(PILLAR_META).map(key => {
+        const meta = PILLAR_META[key];
+        const sc = pillarScores[key];
+        const p = Math.round((sc / meta.max) * 100);
+        return `
+          <div class="pillar-item">
+            <div class="pillar-row">
+              <span>${meta.name}</span>
+              <span class="score-pill">${toFa(sc)} از ${toFa(meta.max)} (${toFa(p)}٪)</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill" style="width:${p}%"></div></div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("pillar-breakdown").innerHTML = breakdownHtml;
+
+      const lines = [
+        "🗣️ گزارش آزمون هوش کلامی-زبانی (۱۰ سؤالی | هفته دوم)",
+        `👤 نام فرزند: ${childName}`,
+        `🎂 سن: ${toFa(age)} سال (${ageBandLabel})`,
+        "— — — — —",
+        `✅ نمره کل: ${toFa(total)} از ۴۰ (${toFa(pct)}٪)`,
+        `📊 سطح ارزیابی: ${levelTitle}`,
+        "— — — — —",
+        "📌 تفکیک ۴ موتور هوش کلامی-زبانی:",
+        `• قصه‌پردازی و تصویرسازی: ${toFa(pillarScores.story)} از ۱۲ (${toFa(Math.round((pillarScores.story/12)*100))}٪)`,
+        `• غنای واژگان و بازی با کلمات: ${toFa(pillarScores.vocab)} از ۱۲ (${toFa(Math.round((pillarScores.vocab/12)*100))}٪)`,
+        `• درک سریع، ساختار و خلاصه‌گویی: ${toFa(pillarScores.structure)} از ۸ (${toFa(Math.round((pillarScores.structure/8)*100))}٪)`,
+        `• قدرت بیان، اقناع و بداهه‌گویی: ${toFa(pillarScores.persuade)} از ۸ (${toFa(Math.round((pillarScores.persuade/8)*100))}٪)`
+      ];
+      lastReportText = lines.join("\n");
+      document.getElementById("copy-feedback").textContent = "";
+      showScreen("result-screen");
+    }
+
+    function copyReport() {
+      const fb = document.getElementById("copy-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastReportText).then(() => {
+          fb.textContent = "✅ متن گزارش با موفقیت کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» ارسال کنید.";
+        }).catch(() => fallbackCopy(fb));
+      } else {
+        fallbackCopy(fb);
+      }
+    }
+
+    function fallbackCopy(fb) {
+      const ta = document.createElement("textarea");
+      ta.value = lastReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        fb.textContent = "✅ متن گزارش با موفقیت کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» ارسال کنید.";
+      } catch (e) {
+        fb.textContent = "لطفاً از همین صفحه اسکرین‌شات بگیرید و برای ادمین ارسال کنید.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function restartQuiz() {
+      answers = new Array(QUESTIONS.length).fill(null);
+      currentIdx = 0;
+      showScreen("intro-screen");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آزمون ماتریس‌های پیشرونده رنگی (ویژه ۷ تا ۱۱ سال) | هفته دوم</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1e6f78;
+      --primary-dark: #15535a;
+      --primary-light: #e7f4f5;
+      --accent: #f29f05;
+      --accent-dark: #d98a00;
+      --accent-light: #fff6e5;
+      --bg: #f6f9fa;
+      --card: #ffffff;
+      --text: #1f2d3d;
+      --muted: #5c6f7e;
+      --border: #dfeaee;
+      --success: #248f59;
+      --success-bg: #eaf8f0;
+      --warn-bg: #fff8eb;
+      --danger: #c83e3e;
+      --radius: 20px;
+      --shadow: 0 12px 32px rgba(24, 58, 72, 0.09);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Vazirmatn', Tahoma, 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(155deg, #ebf5f6 0%, #f9fbfc 52%, #fff8ec 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 16px;
+      line-height: 1.8;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 8px auto 24px;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #fff;
+      padding: 22px 22px 18px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .top-banner h1 {
+      font-size: 1.38rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .top-banner p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .content { padding: 22px; }
+
+    .screen { display: none; animation: fadeIn 0.28s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .info-box {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 15px 17px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+    }
+
+    .info-box.warn {
+      background: var(--warn-bg);
+      border-right-color: var(--accent);
+    }
+
+    .info-box.notice {
+      background: #fdf2f2;
+      border-right-color: #d9534f;
+    }
+
+    .info-box h2 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .info-box.warn h2 { color: #9c6200; }
+    .info-box.notice h2 { color: #a93226; }
+
+    .guide-list {
+      list-style: none;
+      margin-top: 6px;
+    }
+
+    .guide-list li {
+      position: relative;
+      padding-right: 22px;
+      margin-bottom: 7px;
+      font-size: 0.9rem;
+    }
+
+    .guide-list li::before {
+      content: "✔";
+      position: absolute;
+      right: 0;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .warn .guide-list li::before { color: #c97d00; }
+
+    .child-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+
+    @media (max-width: 480px) {
+      .child-info-grid { grid-template-columns: 1fr; }
+      .content { padding: 16px; }
+      .top-banner h1 { font-size: 1.2rem; }
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--primary);
+    }
+
+    .req { color: var(--danger); font-weight: 800; }
+
+    .input-group input.input-error,
+    .input-group select.input-error {
+      border-color: var(--danger);
+      background: #fff7f7;
+    }
+
+    .practice-note {
+      background: var(--primary-light);
+      border-right: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.85rem;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+    }
+
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(30, 111, 120, 0.24);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-secondary {
+      background: #edf3f5;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover { background: #dfe9ec; }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(242, 159, 5, 0.26);
+    }
+
+    .btn-accent:hover { background: var(--accent-dark); }
+
+    /* Puzzle & Practice Screen */
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .series-pill {
+      display: inline-block;
+      background: var(--accent-light);
+      color: #a66900;
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #e9f0f2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary) 0%, #2ba39c 100%);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .puzzle-prompt {
+      text-align: center;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .matrix-stage {
+      background: #f9fcfd;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .matrix-stage svg {
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .options-label {
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 420px) {
+      .options-grid { gap: 8px; }
+    }
+
+    .opt-card {
+      position: relative;
+      background: #fff;
+      border: 2.5px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 6px 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+    }
+
+    .opt-card:hover {
+      border-color: #8cc2c8;
+      background: #f6fbfc;
+      transform: translateY(-2px);
+    }
+
+    .opt-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(30, 111, 120, 0.16);
+    }
+
+    .opt-card.practice-ok {
+      border-color: var(--success);
+      background: var(--success-bg);
+      box-shadow: 0 0 0 3px rgba(36, 143, 89, 0.18);
+    }
+
+    .opt-card.practice-try {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .opt-num {
+      position: absolute;
+      top: 5px;
+      right: 7px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #eef4f6;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-card.selected .opt-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .opt-card svg {
+      width: 100%;
+      max-width: 112px;
+      height: auto;
+      display: block;
+      margin-top: 10px;
+      border-radius: 8px;
+    }
+
+    .feedback-box {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-height: 26px;
+      margin-bottom: 12px;
+      padding: 6px 12px;
+      border-radius: 10px;
+    }
+
+    .feedback-box.ok { background: var(--success-bg); color: var(--success); }
+    .feedback-box.hint { background: var(--warn-bg); color: #a66900; }
+    .feedback-box.err { color: var(--danger); }
+
+    .nav-buttons {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 10px;
+    }
+
+    /* Break & Kid Finish Screen */
+    .celebration-box {
+      text-align: center;
+      padding: 20px 10px;
+    }
+
+    .big-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .celebration-box h2 {
+      font-size: 1.35rem;
+      color: var(--primary-dark);
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+
+    .celebration-box p {
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .parent-gate {
+      background: #f5f9fa;
+      border: 2px dashed #9fc5ca;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    .parent-gate h3 {
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .parent-gate p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Report Screen */
+    .summary-card {
+      background: linear-gradient(135deg, #fff9ec 0%, #fff1d4 100%);
+      border: 1.5px solid #f7cf82;
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .summary-card .level-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #9a6100;
+      margin-bottom: 6px;
+    }
+
+    .summary-card .level-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .summary-metrics {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .metric-chip {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #f0d49b;
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .series-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .series-item {
+      background: #fafcfd;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 13px 15px;
+    }
+
+    .series-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.93rem;
+      font-weight: 700;
+    }
+
+    .series-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .score-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 9px;
+      background: #e6eef0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, #37b2a8 100%);
+      border-radius: 999px;
+    }
+
+    .admin-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 15px;
+      padding: 18px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .admin-box h3 {
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .admin-box p {
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .copy-feedback {
+      font-size: 0.86rem;
+      color: var(--success);
+      font-weight: 700;
+      margin-top: 8px;
+      min-height: 20px;
+    }
+
+    details.answer-details {
+      background: #f9fbfc;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+    }
+
+    details.answer-details summary {
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .detail-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .detail-cell {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .detail-cell.hit { background: var(--success-bg); color: var(--success); border-color: #a7e3c3; }
+    .detail-cell.miss { background: #fdf2f2; color: #b91c1c; border-color: #f5c2c2; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-banner">
+      <span class="badge">دوره ۵ هفته‌ای کشف استعداد کودک • هفته دوم (ویژه ۷ تا ۱۱ سال)</span>
+      <h1>🧩 آزمون ماتریس‌های پیشرونده رنگی</h1>
+      <p>سنجش غیرکلامی الگویابی، درک فضایی و استدلال منطقی (الهام‌گرفته از ریون رنگی)</p>
+    </div>
+
+    <div class="content">
+      <!-- صفحه ۱: راهنمای والدین -->
+      <section id="intro-screen" class="screen active">
+        <div class="info-box notice">
+          <h2>⚠️ ویژه کودکان ۷ تا ۱۱ سال (کاربرد غربالگری آموزشی خانگی)</h2>
+          <p>
+            این ابزار صرفاً مخصوص بازه سنی <strong>۷ تا ۱۱ سال</strong> طراحی شده است (والدین کودکان ۳ تا ۶ سال نیازی به اجرای آن ندارند). نتیجه آن یک <strong>سرنخ آموزشی مکمل</strong> کنار بازی‌های هفته است و <strong>تشخیص کلینیکی یا تعیین عدد IQ نیست</strong>.
+          </p>
+        </div>
+
+        <div class="info-box warn">
+          <h2>📌 ۵ قانون طلایی برای اجرای کاملاً بدون استرس (ویژه والدین)</h2>
+          <ul class="guide-list">
+            <li>اسم آن را «تست هوش» نگذارید؛ به کودک بگویید: <strong>«یک کتابچه معمای تصویری کارآگاهی پیدا کردیم!»</strong></li>
+            <li>زمانی اجرا کنید که کودک سرحال، سیر و در محیطی آرام باشد (کل ۳۶ معما حدود ۱۵ تا ۲۵ دقیقه زمان می‌برد و <strong>هیچ کرنومتری</strong> به کودک نشان داده نمی‌شود).</li>
+            <li>ابتدا <strong>معمای تمرینی</strong> را با هم انجام دهید تا قلق بازی را کامل یاد بگیرد.</li>
+            <li>در معماهای اصلی، <strong>نه راهنمایی کنید و نه با حالت چهره نشان دهید درست زد یا غلط!</strong> بعد از هر انتخاب فقط با لبخند بگویید «عالیه، بریم بعدی!».</li>
+            <li>در پایان، ابتدا صفحه تشویقی کودک نمایش داده می‌شود؛ <strong>گزارش و نمرات فقط مخصوص والدین است</strong> و هرگز نباید به کودک گفته یا با کسی مقایسه شود.</li>
+          </ul>
+        </div>
+
+        <div class="child-info-grid">
+          <div class="input-group">
+            <label for="child-name">نام فرزند <span class="req">*</span> (الزامی)</label>
+            <input type="text" id="child-name" required placeholder="مثلاً: آرش / سارا" oninput="clearIntroError()" />
+          </div>
+          <div class="input-group">
+            <label for="child-age">سن دقیق فرزند <span class="req">*</span> (الزامی)</label>
+            <select id="child-age" required onchange="clearIntroError()">
+              <option value="" selected disabled>سن فرزند را انتخاب کنید...</option>
+              <option value="7">۷ سال</option>
+              <option value="8">۸ سال</option>
+              <option value="9">۹ سال</option>
+              <option value="10">۱۰ سال</option>
+              <option value="11">۱۱ سال</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="intro-error" class="feedback-box err" style="min-height:22px;padding:0;margin-bottom:10px;"></div>
+
+        <button class="btn btn-primary" onclick="startPractice()">شروع با معمای تمرینی ◀</button>
+      </section>
+
+      <!-- صفحه ۲: معمای تمرینی -->
+      <section id="practice-screen" class="screen">
+        <div class="progress-header">
+          <span class="series-pill">🌟 نمونه تمرینی پیش از شروع آزمون</span>
+          <span>آموزشی • بدون امتیاز</span>
+        </div>
+
+        <div class="practice-note">
+          💡 این تصویر <strong>مثال آموزشی پیش از شروع</strong> است تا کودک فقط با روش بازی آشنا شود؛ پس از حل این نمونه، ۳۶ معمای اصلی (بدون راهنمایی و بدون اعلام درست یا غلط) آغاز می‌شود.
+        </div>
+
+        <div class="puzzle-prompt">
+          ببین کارآگاه! یک تکه از این طرح رنگی کنده شده؛ کدام یک از ۶ تکه پایین دقیقاً جای خالی را کامل می‌کند؟
+        </div>
+
+        <div id="practice-stage" class="matrix-stage"></div>
+        <div class="options-label">روی تکه درست بزن (می‌توانی با مامان یا بابا همفکری کنی):</div>
+        <div id="practice-options" class="options-grid"></div>
+        <div id="practice-feedback" class="feedback-box"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" onclick="showScreen('intro-screen')">بازگشت</button>
+          <button type="button" class="btn btn-primary" id="start-main-btn" onclick="startMainTest()" disabled style="opacity:0.5;cursor:not-allowed;">شروع ۳۶ معمای اصلی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه ۳: معماهای اصلی (۳۶ معما) -->
+      <section id="quiz-screen" class="screen">
+        <div class="progress-header">
+          <span id="series-pill" class="series-pill">سری اول</span>
+          <span id="progress-text">معمای ۱ از ۳۶</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="progress-fill" class="progress-bar-fill"></div>
+        </div>
+
+        <div id="quiz-prompt" class="puzzle-prompt">
+          کدام یک از ۶ تصویر پایین جای علامت سؤال (؟) قرار می‌گیرد؟
+        </div>
+
+        <div id="quiz-stage" class="matrix-stage"></div>
+        <div id="quiz-options" class="options-grid"></div>
+        <div id="quiz-error" class="feedback-box err" style="min-height:22px;padding:0;"></div>
+
+        <div class="nav-buttons">
+          <button type="button" class="btn btn-secondary" id="prev-btn" onclick="prevItem()">قبلی</button>
+          <button type="button" class="btn btn-primary" id="next-btn" onclick="nextItem()">معمای بعدی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه استراحت کوتاه بین سری‌ها -->
+      <section id="break-screen" class="screen">
+        <div class="celebration-box">
+          <span class="big-emoji">🌟</span>
+          <h2 id="break-title">آفرین کارآگاه! سری اول تمام شد!</h2>
+          <p id="break-text">خیلی با دقت پیش رفتی! اگر دوست داری یک نفس عمیق بکش یا یک جرعه آب بخور و بعد بریم سراغ سری بعدی معماها.</p>
+          <button type="button" class="btn btn-primary" onclick="continueAfterBreak()">آماده‌ام! بریم سری بعدی ◀</button>
+        </div>
+      </section>
+
+      <!-- صفحه ۴: پایان بازی برای کودک (بدون نمایش نمره!) -->
+      <section id="kid-finish-screen" class="screen">
+        <div class="celebration-box">
+          <span class="big-emoji">🎉</span>
+          <h2>ایول کارآگاهِ تیزبین! همه‌ی معماها تمام شد!</h2>
+          <p>
+            تو با دقت، حوصله و فکرِ فوق‌العاده‌ات تمام ۳۶ معمای رنگی را حل کردی! واقعاً خسته نباشی و بهت افتخار می‌کنیم.
+          </p>
+
+          <div class="parent-gate">
+            <h3>🔒 بخش گزارش و تحلیل (فقط مخصوص والدین)</h3>
+            <p>
+              والدین گرامی: لطفاً ابتدا گوشی را از فرزندتان تحویل بگیرید و سپس دکمه زیر را لمس کنید تا نمره و تحلیل آموزشی فقط برای شما نمایش داده شود.
+            </p>
+            <button type="button" class="btn btn-primary" onclick="openParentReport()">
+              مشاهده گزارش و کارنامه آموزشی والدین ◀
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- صفحه ۵: کارنامه و تحلیل مخصوص والدین -->
+      <section id="report-screen" class="screen">
+        <div class="summary-card">
+          <div class="level-label">📊 سطح غربالگری آموزشی (متناسب با سن انتخابی)</div>
+          <div id="report-level" class="level-title"></div>
+          <div class="summary-metrics">
+            <span id="metric-name" class="metric-chip"></span>
+            <span id="metric-age" class="metric-chip"></span>
+            <span id="metric-total" class="metric-chip"></span>
+            <span id="metric-time" class="metric-chip"></span>
+          </div>
+        </div>
+
+        <div class="info-box" id="report-interpretation"></div>
+
+        <div class="series-list" id="series-breakdown"></div>
+
+        <div class="info-box warn" id="report-tip"></div>
+
+        <details class="answer-details">
+          <summary>🔍 مشاهده جزئیات پاسخ ۳۶ معما (ویژه والدین و تحلیل‌گر)</summary>
+          <div id="detail-grid" class="detail-grid"></div>
+        </details>
+
+        <div class="admin-box">
+          <h3>📩 ثبت در پرونده هفته دوم / ارسال به ادمین</h3>
+          <p>
+            می‌توانید متن گزارش زیر را با یک لمس کپی کنید و برای ثبت در پرونده جامع کودک به <strong>ادمین کانال «آینده من»</strong> ارسال کنید یا در دفترچه خودتان یادداشت نمایید.
+          </p>
+          <button type="button" class="btn btn-accent" onclick="copyReport()">
+            📋 کپی متن گزارش برای ارسال به ادمین
+          </button>
+          <div id="copy-feedback" class="copy-feedback"></div>
+        </div>
+
+        <button type="button" class="btn btn-secondary" onclick="restartAll()">اجرای مجدد آزمون ↻</button>
+
+        <p class="footer-note">
+          یادآوری علمی: این آزمون نسخه آموزشی الهام‌گرفته از ماتریس‌های پیشرونده رنگی ریون برای غربالگری خانگی است و جایگزین ارزیابی بالینی روانشناس کودک یا تعیین ضریب هوشی (IQ) نمی‌باشد.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const TEST_DATA = {"practice": {"id": "P0", "series": "P", "code": "نمونه تمرینی", "type": "A", "main": {"kind": "a_hstripes", "bg": "#fef08a", "c1": "#0d9488", "c2": "#f97316", "dir": "h", "step": 22}, "options": [{"kind": "a_hstripes", "bg": "#fef08a", "c1": "#0d9488", "c2": "#f97316", "dir": "v", "step": 22}, {"kind": "a_hstripes", "bg": "#fef08a", "c1": "#0d9488", "c2": "#f97316", "dir": "h", "step": 22}, {"kind": "a_hstripes", "bg": "#fef08a", "c1": "#dc2626", "c2": "#2563eb", "dir": "h", "step": 22}, {"kind": "a_solid", "bg": "#fef08a"}, {"kind": "a_dots", "bg": "#fef08a", "c1": "#0d9488", "r": 7, "step": 24}, {"kind": "a_diag", "bg": "#fef08a", "c1": "#0d9488", "dir": "dr", "step": 20}], "answer": 1}, "items": [{"id": "A1", "series": "A", "code": "سری اول • معمای 1", "type": "A", "main": {"kind": "a_stripes", "bg": "#ccfbf1", "c1": "#0f766e", "dir": "h", "step": 24, "w": 8}, "options": [{"kind": "a_stripes", "bg": "#ccfbf1", "c1": "#0f766e", "dir": "v", "step": 24, "w": 8}, {"kind": "a_solid", "bg": "#ccfbf1"}, {"kind": "a_stripes", "bg": "#ccfbf1", "c1": "#0f766e", "dir": "h", "step": 24, "w": 8}, {"kind": "a_stripes", "bg": "#ccfbf1", "c1": "#e11d48", "dir": "h", "step": 24, "w": 8}, {"kind": "a_diag", "bg": "#ccfbf1", "c1": "#0f766e", "dir": "dr", "step": 22}, {"kind": "a_dots", "bg": "#ccfbf1", "c1": "#0f766e", "r": 6, "step": 24}], "answer": 2}, {"id": "A2", "series": "A", "code": "سری اول • معمای 2", "type": "A", "main": {"kind": "a_dots", "bg": "#fef9c3", "c1": "#1d4ed8", "r": 7, "step": 26}, "options": [{"kind": "a_squares", "bg": "#fef9c3", "c1": "#1d4ed8", "s": 13, "step": 26}, {"kind": "a_dots", "bg": "#fef9c3", "c1": "#dc2626", "r": 7, "step": 26}, {"kind": "a_solid", "bg": "#fef9c3"}, {"kind": "a_dots", "bg": "#fef9c3", "c1": "#1d4ed8", "r": 3.5, "step": 14}, {"kind": "a_dots", "bg": "#fef9c3", "c1": "#1d4ed8", "r": 7, "step": 26}, {"kind": "a_stripes", "bg": "#fef9c3", "c1": "#1d4ed8", "dir": "h", "step": 24, "w": 6}], "answer": 4}, {"id": "A3", "series": "A", "code": "سری اول • معمای 3", "type": "A", "main": {"kind": "a_grid", "bg": "#dcfce7", "c1": "#15803d", "step": 24, "w": 4}, "options": [{"kind": "a_grid", "bg": "#dcfce7", "c1": "#15803d", "step": 24, "w": 4}, {"kind": "a_stripes", "bg": "#dcfce7", "c1": "#15803d", "dir": "h", "step": 24, "w": 4}, {"kind": "a_stripes", "bg": "#dcfce7", "c1": "#15803d", "dir": "v", "step": 24, "w": 4}, {"kind": "a_diamond_grid", "bg": "#dcfce7", "c1": "#15803d", "step": 28, "dots": false}, {"kind": "a_grid", "bg": "#dcfce7", "c1": "#ea580c", "step": 24, "w": 4}, {"kind": "a_dots", "bg": "#dcfce7", "c1": "#15803d", "r": 5, "step": 24}], "answer": 0}, {"id": "A4", "series": "A", "code": "سری اول • معمای 4", "type": "A", "main": {"kind": "a_alt_bars", "bg": "#ffedd5", "c1": "#1e3a8a", "c2": "#f97316", "dir": "v", "step": 28}, "options": [{"kind": "a_alt_bars", "bg": "#ffedd5", "c1": "#1e3a8a", "c2": "#f97316", "dir": "h", "step": 28}, {"kind": "a_stripes", "bg": "#ffedd5", "c1": "#1e3a8a", "dir": "v", "step": 28, "w": 8}, {"kind": "a_stripes", "bg": "#ffedd5", "c1": "#f97316", "dir": "v", "step": 28, "w": 4}, {"kind": "a_alt_bars", "bg": "#ffedd5", "c1": "#047857", "c2": "#e11d48", "dir": "v", "step": 28}, {"kind": "a_diag", "bg": "#ffedd5", "c1": "#1e3a8a", "dir": "dl", "step": 22}, {"kind": "a_alt_bars", "bg": "#ffedd5", "c1": "#1e3a8a", "c2": "#f97316", "dir": "v", "step": 28}], "answer": 5}, {"id": "A5", "series": "A", "code": "سری اول • معمای 5", "type": "A", "main": {"kind": "a_diag", "bg": "#e0f2fe", "c1": "#0369a1", "dir": "dr", "step": 22}, "options": [{"kind": "a_diag", "bg": "#e0f2fe", "c1": "#0369a1", "dir": "dl", "step": 22}, {"kind": "a_diag", "bg": "#e0f2fe", "c1": "#0369a1", "dir": "dr", "step": 22}, {"kind": "a_diamond_grid", "bg": "#e0f2fe", "c1": "#0369a1", "step": 22, "dots": false}, {"kind": "a_stripes", "bg": "#e0f2fe", "c1": "#0369a1", "dir": "h", "step": 22, "w": 6}, {"kind": "a_stripes", "bg": "#e0f2fe", "c1": "#0369a1", "dir": "v", "step": 22, "w": 6}, {"kind": "a_diag", "bg": "#e0f2fe", "c1": "#9333ea", "dir": "dr", "step": 22}], "answer": 1}, {"id": "A6", "series": "A", "code": "سری اول • معمای 6", "type": "A", "main": {"kind": "a_checker", "bg": "#f3e8ff", "c1": "#7e22ce", "step": 24, "phase": 0}, "options": [{"kind": "a_checker", "bg": "#f3e8ff", "c1": "#7e22ce", "step": 24, "phase": 1}, {"kind": "a_stripes", "bg": "#f3e8ff", "c1": "#7e22ce", "dir": "h", "step": 24, "w": 12}, {"kind": "a_stripes", "bg": "#f3e8ff", "c1": "#7e22ce", "dir": "v", "step": 24, "w": 12}, {"kind": "a_checker", "bg": "#f3e8ff", "c1": "#7e22ce", "step": 24, "phase": 0}, {"kind": "a_checker", "bg": "#f3e8ff", "c1": "#0d9488", "step": 24, "phase": 0}, {"kind": "a_grid", "bg": "#f3e8ff", "c1": "#7e22ce", "step": 24, "w": 4}], "answer": 3}, {"id": "A7", "series": "A", "code": "سری اول • معمای 7", "type": "A", "main": {"kind": "a_concentric_rect", "bg": "#fef3c7", "c1": "#b45309", "c2": "#0f766e", "corner": "br"}, "options": [{"kind": "a_concentric_rect", "bg": "#fef3c7", "c1": "#b45309", "c2": "#0f766e", "corner": "tl"}, {"kind": "a_concentric_rect", "bg": "#fef3c7", "c1": "#b45309", "c2": "#0f766e", "corner": "br"}, {"kind": "a_concentric_rect", "bg": "#fef3c7", "c1": "#b45309", "c2": "#0f766e", "corner": "bl"}, {"kind": "a_stripes", "bg": "#fef3c7", "c1": "#b45309", "dir": "h", "step": 20, "w": 5}, {"kind": "a_stripes", "bg": "#fef3c7", "c1": "#b45309", "dir": "v", "step": 20, "w": 5}, {"kind": "a_concentric_circ", "bg": "#fef3c7", "c1": "#b45309", "c2": "#0f766e", "corner": "br"}], "answer": 1}, {"id": "A8", "series": "A", "code": "سری اول • معمای 8", "type": "A", "main": {"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "alt"}, "options": [{"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "all_plus"}, {"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "all_dot"}, {"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "alt_shift"}, {"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "x_dot"}, {"kind": "a_grid", "bg": "#ecfdf5", "c1": "#047857", "step": 28, "w": 3}, {"kind": "a_plus_dot", "bg": "#ecfdf5", "c1": "#047857", "c2": "#d97706", "mode": "alt"}], "answer": 5}, {"id": "A9", "series": "A", "code": "سری اول • معمای 9", "type": "A", "main": {"kind": "a_woven", "bg": "#eff6ff", "colors": ["#1d4ed8", "#f59e0b", "#10b981"], "vlines": true, "order": "normal"}, "options": [{"kind": "a_woven", "bg": "#eff6ff", "colors": ["#1d4ed8", "#f59e0b", "#10b981"], "vlines": false, "order": "normal"}, {"kind": "a_woven", "bg": "#eff6ff", "colors": ["#10b981", "#1d4ed8", "#f59e0b"], "vlines": true, "order": "shift"}, {"kind": "a_stripes", "bg": "#eff6ff", "c1": "#1d4ed8", "dir": "v", "step": 24, "w": 5}, {"kind": "a_woven", "bg": "#eff6ff", "colors": ["#1d4ed8", "#f59e0b", "#10b981"], "vlines": true, "order": "normal"}, {"kind": "a_woven", "bg": "#eff6ff", "colors": ["#dc2626", "#f59e0b", "#10b981"], "vlines": true, "order": "normal"}, {"kind": "a_grid", "bg": "#eff6ff", "c1": "#1d4ed8", "step": 22, "w": 4}], "answer": 3}, {"id": "A10", "series": "A", "code": "سری اول • معمای 10", "type": "A", "main": {"kind": "a_concentric_circ", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "br"}, "options": [{"kind": "a_concentric_circ", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "br"}, {"kind": "a_concentric_circ", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "tl"}, {"kind": "a_concentric_circ", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "tr"}, {"kind": "a_concentric_circ", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "bl"}, {"kind": "a_concentric_rect", "bg": "#fff7ed", "c1": "#c2410c", "c2": "#0284c7", "corner": "br"}, {"kind": "a_diag", "bg": "#fff7ed", "c1": "#c2410c", "dir": "dl", "step": 22}], "answer": 0}, {"id": "A11", "series": "A", "code": "سری اول • معمای 11", "type": "A", "main": {"kind": "a_diamond_grid", "bg": "#ffe4e6", "c1": "#be123c", "c2": "#1e3a8a", "step": 30, "dots": true}, "options": [{"kind": "a_diamond_grid", "bg": "#ffe4e6", "c1": "#be123c", "c2": "#1e3a8a", "step": 30, "dots": false}, {"kind": "a_dots", "bg": "#ffe4e6", "c1": "#1e3a8a", "r": 5, "step": 30}, {"kind": "a_grid_dots", "bg": "#ffe4e6", "c1": "#be123c", "c2": "#1e3a8a", "step": 30}, {"kind": "a_diag", "bg": "#ffe4e6", "c1": "#be123c", "dir": "dr", "step": 24}, {"kind": "a_diamond_grid", "bg": "#ffe4e6", "c1": "#be123c", "c2": "#1e3a8a", "step": 30, "dots": true}, {"kind": "a_diamond_grid", "bg": "#ffe4e6", "c1": "#be123c", "c2": "#1e3a8a", "step": 30, "dots": "center"}], "answer": 4}, {"id": "A12", "series": "A", "code": "سری اول • معمای 12", "type": "A", "main": {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "correct"}, "options": [{"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "tiny"}, {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "medium"}, {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "correct"}, {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "squares"}, {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#0f766e", "mode": "hollow"}, {"kind": "a_grow_dots", "bg": "#f0fdfa", "c1": "#d97706", "mode": "correct"}], "answer": 2}, {"id": "Ab1", "series": "Ab", "code": "سری دوم • معمای 1", "type": "2x2", "bg": "#fef9c3", "cells": [{"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "star", "ic": "#1d4ed8"}, {"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "star", "ic": "#1d4ed8"}, {"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "star", "ic": "#1d4ed8"}], "options": [{"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "star", "ic": "#dc2626"}, {"shape": "nested", "outer": "square", "oc": "#facc15", "inner": "star", "ic": "#1d4ed8"}, {"shape": "basic", "s": "star", "c": "#1d4ed8", "size": "lg", "fill": "solid"}, {"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "star", "ic": "#1d4ed8"}, {"shape": "basic", "s": "circle", "c": "#facc15", "size": "lg", "fill": "solid"}, {"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "triangle", "ic": "#1d4ed8"}], "answer": 3}, {"id": "Ab2", "series": "Ab", "code": "سری دوم • معمای 2", "type": "2x2", "bg": "#f0fdf4", "cells": [{"shape": "basic", "s": "triangle", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#dc2626", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "triangle", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#dc2626", "size": "lg", "fill": "hollow"}], "answer": 1}, {"id": "Ab3", "series": "Ab", "code": "سری دوم • معمای 3", "type": "2x2", "bg": "#fff7ed", "cells": [{"shape": "basic", "s": "diamond", "c": "#ea580c", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#ea580c", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "diamond", "c": "#ea580c", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#ea580c", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#7c3aed", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "hex", "c": "#7c3aed", "size": "lg", "fill": "solid"}], "answer": 5}, {"id": "Ab4", "series": "Ab", "code": "سری دوم • معمای 4", "type": "2x2", "bg": "#e0f2fe", "cells": [{"shape": "qarc", "quad": "tl", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "tr", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "bl", "c1": "#0369a1", "c2": "#f59e0b"}], "options": [{"shape": "qarc", "quad": "tl", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "tr", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "br", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "bl", "c1": "#0369a1", "c2": "#f59e0b"}, {"shape": "qarc", "quad": "br", "c1": "#dc2626", "c2": "#f59e0b"}, {"shape": "basic", "s": "circle", "c": "#0369a1", "size": "md", "fill": "hollow"}], "answer": 2}, {"id": "Ab5", "series": "Ab", "code": "سری دوم • معمای 5", "type": "2x2", "bg": "#fae8ff", "cells": [{"shape": "qwedge", "quad": "tl", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "tr", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "bl", "c1": "#a21caf", "c2": "#facc15"}], "options": [{"shape": "qwedge", "quad": "br", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "tl", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "tr", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "bl", "c1": "#a21caf", "c2": "#facc15"}, {"shape": "qwedge", "quad": "br", "c1": "#facc15", "c2": "#a21caf"}, {"shape": "basic", "s": "diamond", "c": "#a21caf", "size": "lg", "fill": "solid"}], "answer": 0}, {"id": "Ab6", "series": "Ab", "code": "سری دوم • معمای 6", "type": "2x2", "bg": "#fef2f2", "cells": [{"shape": "basic", "s": "circle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "square", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#2563eb", "size": "lg", "fill": "hollow"}], "answer": 4}, {"id": "Ab7", "series": "Ab", "code": "سری دوم • معمای 7", "type": "2x2", "bg": "#ecfeff", "cells": [{"shape": "basic", "s": "triangle", "c": "#0f766e", "size": "sm", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#0f766e", "size": "sm", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#0f766e", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "star", "c": "#0f766e", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#0f766e", "size": "sm", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#0f766e", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#f59e0b", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#0f766e", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "hex", "c": "#0f766e", "size": "lg", "fill": "solid"}], "answer": 0}, {"id": "Ab8", "series": "Ab", "code": "سری دوم • معمای 8", "type": "2x2", "bg": "#f5f3ff", "cells": [{"shape": "basic", "s": "hex", "c": "#6d28d9", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "cross", "c": "#6d28d9", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#6d28d9", "size": "lg", "fill": "hollow"}], "options": [{"shape": "basic", "s": "cross", "c": "#6d28d9", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#6d28d9", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "cross", "c": "#0d9488", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "cross", "c": "#6d28d9", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "square", "c": "#6d28d9", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "diamond", "c": "#6d28d9", "size": "lg", "fill": "solid"}], "answer": 3}, {"id": "Ab9", "series": "Ab", "code": "سری دوم • معمای 9", "type": "2x2", "bg": "#fef3c7", "cells": [{"shape": "arrow", "angle": 0, "c": "#b45309"}, {"shape": "arrow", "angle": 90, "c": "#b45309"}, {"shape": "arrow", "angle": 180, "c": "#b45309"}], "options": [{"shape": "arrow", "angle": 0, "c": "#b45309"}, {"shape": "arrow", "angle": 90, "c": "#b45309"}, {"shape": "arrow", "angle": 270, "c": "#b45309"}, {"shape": "arrow", "angle": 180, "c": "#b45309"}, {"shape": "arrow", "angle": 45, "c": "#b45309"}, {"shape": "arrow", "angle": 270, "c": "#1d4ed8"}], "answer": 2}, {"id": "Ab10", "series": "Ab", "code": "سری دوم • معمای 10", "type": "2x2", "bg": "#f0fdf4", "cells": [{"shape": "basic", "s": "circle", "c": "#ea580c", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "circle", "c": "#ea580c", "size": "lg", "fill": "hollow_dot", "dc": "#1e3a8a"}, {"shape": "basic", "s": "square", "c": "#15803d", "size": "lg", "fill": "hollow"}], "options": [{"shape": "basic", "s": "square", "c": "#15803d", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "square", "c": "#15803d", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#15803d", "size": "lg", "fill": "hollow_dot", "dc": "#1e3a8a"}, {"shape": "basic", "s": "square", "c": "#ea580c", "size": "lg", "fill": "hollow_dot", "dc": "#1e3a8a"}, {"shape": "basic", "s": "square", "c": "#15803d", "size": "lg", "fill": "hollow_dot", "dc": "#1e3a8a"}, {"shape": "basic", "s": "triangle", "c": "#15803d", "size": "lg", "fill": "hollow_dot", "dc": "#1e3a8a"}], "answer": 4}, {"id": "Ab11", "series": "Ab", "code": "سری دوم • معمای 11", "type": "2x2", "bg": "#eff6ff", "cells": [{"shape": "nested", "outer": "square", "oc": "#2563eb", "inner": "circle", "ic": "#facc15"}, {"shape": "nested", "outer": "circle", "oc": "#facc15", "inner": "square", "ic": "#2563eb"}, {"shape": "nested", "outer": "circle", "oc": "#16a34a", "inner": "triangle", "ic": "#dc2626"}], "options": [{"shape": "nested", "outer": "circle", "oc": "#16a34a", "inner": "triangle", "ic": "#dc2626"}, {"shape": "nested", "outer": "triangle", "oc": "#16a34a", "inner": "circle", "ic": "#dc2626"}, {"shape": "nested", "outer": "circle", "oc": "#dc2626", "inner": "triangle", "ic": "#16a34a"}, {"shape": "nested", "outer": "triangle", "oc": "#dc2626", "inner": "square", "ic": "#16a34a"}, {"shape": "nested", "outer": "square", "oc": "#dc2626", "inner": "circle", "ic": "#16a34a"}, {"shape": "nested", "outer": "triangle", "oc": "#dc2626", "inner": "circle", "ic": "#16a34a"}], "answer": 5}, {"id": "Ab12", "series": "Ab", "code": "سری دوم • معمای 12", "type": "2x2", "bg": "#fff1f2", "cells": [{"shape": "half", "s": "square", "side": "left", "c": "#1e3a8a"}, {"shape": "half", "s": "square", "side": "right", "c": "#1e3a8a"}, {"shape": "half", "s": "circle", "side": "top", "c": "#e11d48"}], "options": [{"shape": "half", "s": "circle", "side": "top", "c": "#e11d48"}, {"shape": "half", "s": "circle", "side": "bottom", "c": "#e11d48"}, {"shape": "half", "s": "circle", "side": "left", "c": "#e11d48"}, {"shape": "half", "s": "circle", "side": "right", "c": "#e11d48"}, {"shape": "half", "s": "square", "side": "bottom", "c": "#e11d48"}, {"shape": "half", "s": "circle", "side": "bottom", "c": "#1e3a8a"}], "answer": 1}, {"id": "B1", "series": "B", "code": "سری سوم • معمای 1", "type": "3x3", "bg": "#ecfeff", "cells": [{"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#dc2626", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#16a34a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#dc2626", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#dc2626", "size": "lg", "fill": "hollow"}], "answer": 4}, {"id": "B2", "series": "B", "code": "سری سوم • معمای 2", "type": "3x3", "bg": "#fef9c3", "cells": [{"shape": "basic", "s": "star", "c": "#d97706", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#d97706", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#d97706", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#7c3aed", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "hex", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "star", "c": "#d97706", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#7c3aed", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "hex", "c": "#0d9488", "size": "lg", "fill": "hollow"}], "answer": 0}, {"id": "B3", "series": "B", "code": "سری سوم • معمای 3", "type": "3x3", "bg": "#f8fafc", "cells": [{"shape": "basic", "s": "circle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#eab308", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#eab308", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "triangle", "c": "#0d9488", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#eab308", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#eab308", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#eab308", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#eab308", "size": "lg", "fill": "solid"}], "answer": 1}, {"id": "B4", "series": "B", "code": "سری سوم • معمای 4", "type": "3x3", "bg": "#f0fdf4", "cells": [{"shape": "count", "s": "circle", "c": "#2563eb", "n": 1}, {"shape": "count", "s": "circle", "c": "#2563eb", "n": 2}, {"shape": "count", "s": "circle", "c": "#2563eb", "n": 3}, {"shape": "count", "s": "square", "c": "#16a34a", "n": 1}, {"shape": "count", "s": "square", "c": "#16a34a", "n": 2}, {"shape": "count", "s": "square", "c": "#16a34a", "n": 3}, {"shape": "count", "s": "triangle", "c": "#dc2626", "n": 1}, {"shape": "count", "s": "triangle", "c": "#dc2626", "n": 2}], "options": [{"shape": "count", "s": "triangle", "c": "#dc2626", "n": 2}, {"shape": "count", "s": "triangle", "c": "#dc2626", "n": 4}, {"shape": "count", "s": "triangle", "c": "#dc2626", "n": 1}, {"shape": "count", "s": "triangle", "c": "#dc2626", "n": 3}, {"shape": "count", "s": "circle", "c": "#dc2626", "n": 3}, {"shape": "count", "s": "triangle", "c": "#16a34a", "n": 3}], "answer": 3}, {"id": "B5", "series": "B", "code": "سری سوم • معمای 5", "type": "3x3", "bg": "#fff7ed", "cells": [{"shape": "basic", "s": "circle", "c": "#1e3a8a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#1e3a8a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#1e3a8a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#15803d", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#15803d", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "triangle", "c": "#15803d", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#15803d", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#15803d", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#1e3a8a", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#e11d48", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#15803d", "size": "lg", "fill": "solid"}], "answer": 2}, {"id": "B6", "series": "B", "code": "سری سوم • معمای 6", "type": "3x3", "bg": "#f5f3ff", "cells": [{"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#f59e0b", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#db2777", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#db2777", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#f59e0b", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#f59e0b", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#db2777", "size": "lg", "fill": "solid"}], "options": [{"shape": "basic", "s": "square", "c": "#f59e0b", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#db2777", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "circle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "triangle", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#2563eb", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "square", "c": "#2563eb", "size": "lg", "fill": "solid"}], "answer": 5}, {"id": "B7", "series": "B", "code": "سری سوم • معمای 7", "type": "3x3", "bg": "#e0f2fe", "cells": [{"shape": "arrow", "angle": 0, "c": "#0369a1"}, {"shape": "arrow", "angle": 90, "c": "#0369a1"}, {"shape": "arrow", "angle": 180, "c": "#0369a1"}, {"shape": "arrow", "angle": 90, "c": "#0369a1"}, {"shape": "arrow", "angle": 180, "c": "#0369a1"}, {"shape": "arrow", "angle": 270, "c": "#0369a1"}, {"shape": "arrow", "angle": 180, "c": "#0369a1"}, {"shape": "arrow", "angle": 270, "c": "#0369a1"}], "options": [{"shape": "arrow", "angle": 90, "c": "#0369a1"}, {"shape": "arrow", "angle": 180, "c": "#0369a1"}, {"shape": "arrow", "angle": 270, "c": "#0369a1"}, {"shape": "arrow", "angle": 45, "c": "#0369a1"}, {"shape": "arrow", "angle": 0, "c": "#dc2626"}, {"shape": "arrow", "angle": 0, "c": "#0369a1"}], "answer": 5}, {"id": "B8", "series": "B", "code": "سری سوم • معمای 8", "type": "3x3", "bg": "#fefce8", "cells": [{"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "sm", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "md", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "sm", "fill": "hollow"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "md", "fill": "hollow"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "sm", "fill": "hollow_dot", "dc": "#ea580c"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "md", "fill": "hollow_dot", "dc": "#ea580c"}], "options": [{"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "lg", "fill": "hollow"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "lg", "fill": "solid"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "lg", "fill": "hollow_dot", "dc": "#ea580c"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "sm", "fill": "hollow_dot", "dc": "#ea580c"}, {"shape": "basic", "s": "diamond", "c": "#0f766e", "size": "md", "fill": "hollow_dot", "dc": "#ea580c"}, {"shape": "basic", "s": "square", "c": "#0f766e", "size": "lg", "fill": "hollow_dot", "dc": "#ea580c"}], "answer": 2}, {"id": "B9", "series": "B", "code": "سری سوم • معمای 9", "type": "3x3", "bg": "#f0fdfa", "cells": [{"shape": "super", "parts": ["h"], "c": "#1e3a8a"}, {"shape": "super", "parts": ["v"], "c": "#1e3a8a"}, {"shape": "super", "parts": ["h", "v"], "c": "#1e3a8a"}, {"shape": "super", "parts": ["circ"], "c": "#b45309"}, {"shape": "super", "parts": ["h"], "c": "#b45309"}, {"shape": "super", "parts": ["circ", "h"], "c": "#b45309"}, {"shape": "super", "parts": ["sq"], "c": "#047857"}, {"shape": "super", "parts": ["x"], "c": "#047857"}], "options": [{"shape": "super", "parts": ["sq", "h", "v"], "c": "#047857"}, {"shape": "super", "parts": ["circ", "x"], "c": "#047857"}, {"shape": "super", "parts": ["sq"], "c": "#047857"}, {"shape": "super", "parts": ["x"], "c": "#047857"}, {"shape": "super", "parts": ["sq", "x"], "c": "#047857"}, {"shape": "super", "parts": ["sq", "x"], "c": "#1e3a8a"}], "answer": 4}, {"id": "B10", "series": "B", "code": "سری سوم • معمای 10", "type": "3x3", "bg": "#fdf2f8", "cells": [{"shape": "gridpos", "pos": 0, "c": "#be185d"}, {"shape": "gridpos", "pos": 1, "c": "#be185d"}, {"shape": "gridpos", "pos": 2, "c": "#be185d"}, {"shape": "gridpos", "pos": 1, "c": "#be185d"}, {"shape": "gridpos", "pos": 2, "c": "#be185d"}, {"shape": "gridpos", "pos": 3, "c": "#be185d"}, {"shape": "gridpos", "pos": 2, "c": "#be185d"}, {"shape": "gridpos", "pos": 3, "c": "#be185d"}], "options": [{"shape": "gridpos", "pos": 1, "c": "#be185d"}, {"shape": "gridpos", "pos": 0, "c": "#be185d"}, {"shape": "gridpos", "pos": 2, "c": "#be185d"}, {"shape": "gridpos", "pos": 3, "c": "#be185d"}, {"shape": "gridpos", "pos": 4, "c": "#be185d"}, {"shape": "gridpos", "pos": 0, "c": "#2563eb"}], "answer": 1}, {"id": "B11", "series": "B", "code": "سری سوم • معمای 11", "type": "3x3", "bg": "#eff6ff", "cells": [{"shape": "count", "s": "circle", "c": "#0284c7", "n": 1}, {"shape": "count", "s": "circle", "c": "#0284c7", "n": 2}, {"shape": "count", "s": "circle", "c": "#0284c7", "n": 3}, {"shape": "count", "s": "square", "c": "#d97706", "n": 2}, {"shape": "count", "s": "square", "c": "#d97706", "n": 2}, {"shape": "count", "s": "square", "c": "#d97706", "n": 4}, {"shape": "count", "s": "triangle", "c": "#15803d", "n": 2}, {"shape": "count", "s": "triangle", "c": "#15803d", "n": 3}], "options": [{"shape": "count", "s": "triangle", "c": "#15803d", "n": 4}, {"shape": "count", "s": "triangle", "c": "#15803d", "n": 3}, {"shape": "count", "s": "triangle", "c": "#15803d", "n": 6}, {"shape": "count", "s": "triangle", "c": "#15803d", "n": 5}, {"shape": "count", "s": "circle", "c": "#15803d", "n": 5}, {"shape": "count", "s": "triangle", "c": "#d97706", "n": 5}], "answer": 3}, {"id": "B12", "series": "B", "code": "سری سوم • معمای 12", "type": "3x3", "bg": "#faf5ff", "cells": [{"shape": "nested_sym", "outer": "circle", "inner": "dot", "c": "#0f766e"}, {"shape": "nested_sym", "outer": "square", "inner": "plus", "c": "#d97706"}, {"shape": "nested_sym", "outer": "diamond", "inner": "tri", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "square", "inner": "tri", "c": "#0f766e"}, {"shape": "nested_sym", "outer": "diamond", "inner": "dot", "c": "#d97706"}, {"shape": "nested_sym", "outer": "circle", "inner": "plus", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "diamond", "inner": "plus", "c": "#0f766e"}, {"shape": "nested_sym", "outer": "circle", "inner": "tri", "c": "#d97706"}], "options": [{"shape": "nested_sym", "outer": "square", "inner": "dot", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "square", "inner": "plus", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "square", "inner": "tri", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "circle", "inner": "dot", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "diamond", "inner": "dot", "c": "#7c3aed"}, {"shape": "nested_sym", "outer": "square", "inner": "dot", "c": "#d97706"}], "answer": 0}]};
+
+    let currentIndex = 0;
+    let answers = new Array(TEST_DATA.items.length).fill(null);
+    let startTimeMs = null;
+    let elapsedMinutes = 0;
+    let lastReportText = "";
+    let pendingNextIndex = null;
+
+    function toFa(val) {
+      return String(val).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
+    }
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // SVG RENDERER FOR TYPE A (Continuous Patterns)
+    // Main canvas: 300x200, Cutout: x=190, y=110, w=100, h=80
+    // =========================================================
+    function buildAPatternMarkup(spec) {
+      const W = 300, H = 200;
+      let out = `<rect x="0" y="0" width="${W}" height="${H}" fill="${spec.bg}" />`;
+
+      if (spec.kind === "a_solid") {
+        return out;
+      }
+
+      if (spec.kind === "a_hstripes") {
+        const s = spec.step || 22;
+        if (spec.dir === "h") {
+          for (let y = 10, i = 0; y < H; y += s, i++) {
+            const col = i % 2 === 0 ? spec.c1 : spec.c2;
+            out += `<rect x="0" y="${y}" width="${W}" height="${Math.round(s*0.42)}" fill="${col}" />`;
+          }
+        } else {
+          for (let x = 10, i = 0; x < W; x += s, i++) {
+            const col = i % 2 === 0 ? spec.c1 : spec.c2;
+            out += `<rect x="${x}" y="0" width="${Math.round(s*0.42)}" height="${H}" fill="${col}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_stripes") {
+        const s = spec.step || 24, w = spec.w || 8;
+        if (spec.dir === "h") {
+          for (let y = 12; y < H; y += s) {
+            out += `<rect x="0" y="${y}" width="${W}" height="${w}" fill="${spec.c1}" />`;
+          }
+        } else {
+          for (let x = 12; x < W; x += s) {
+            out += `<rect x="${x}" y="0" width="${w}" height="${H}" fill="${spec.c1}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_alt_bars") {
+        const s = spec.step || 28;
+        if (spec.dir === "v") {
+          for (let x = 8; x < W; x += s) {
+            out += `<rect x="${x}" y="0" width="9" height="${H}" fill="${spec.c1}" />`;
+            out += `<rect x="${x+15}" y="0" width="4" height="${H}" fill="${spec.c2}" />`;
+          }
+        } else {
+          for (let y = 8; y < H; y += s) {
+            out += `<rect x="0" y="${y}" width="${W}" height="9" fill="${spec.c1}" />`;
+            out += `<rect x="0" y="${y+15}" width="${W}" height="4" fill="${spec.c2}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_dots") {
+        const s = spec.step || 26, r = spec.r || 7;
+        for (let y = 14; y < H; y += s) {
+          for (let x = 14; x < W; x += s) {
+            out += `<circle cx="${x}" cy="${y}" r="${r}" fill="${spec.c1}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_squares") {
+        const s = spec.step || 26, sz = spec.s || 13;
+        for (let y = 14; y < H; y += s) {
+          for (let x = 14; x < W; x += s) {
+            out += `<rect x="${x - sz/2}" y="${y - sz/2}" width="${sz}" height="${sz}" rx="2" fill="${spec.c1}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_grid") {
+        const s = spec.step || 24, w = spec.w || 4;
+        for (let y = 14; y < H; y += s) {
+          out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${spec.c1}" stroke-width="${w}" />`;
+        }
+        for (let x = 14; x < W; x += s) {
+          out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${spec.c1}" stroke-width="${w}" />`;
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_grid_dots") {
+        const s = spec.step || 30;
+        for (let y = 15; y < H; y += s) {
+          out += `<line x1="0" y1="${y}" x2="${W}" y2="${y}" stroke="${spec.c1}" stroke-width="3" />`;
+        }
+        for (let x = 15; x < W; x += s) {
+          out += `<line x1="${x}" y1="0" x2="${x}" y2="${H}" stroke="${spec.c1}" stroke-width="3" />`;
+        }
+        for (let y = 15; y < H; y += s) {
+          for (let x = 15; x < W; x += s) {
+            out += `<circle cx="${x}" cy="${y}" r="4.5" fill="${spec.c2}" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_diag") {
+        const s = spec.step || 22;
+        if (spec.dir === "dr") {
+          for (let k = -H; k < W + H; k += s) {
+            out += `<line x1="${k}" y1="0" x2="${k + H}" y2="${H}" stroke="${spec.c1}" stroke-width="6" />`;
+          }
+        } else {
+          for (let k = -H; k < W + H; k += s) {
+            out += `<line x1="${k + H}" y1="0" x2="${k}" y2="${H}" stroke="${spec.c1}" stroke-width="6" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_diamond_grid") {
+        const s = spec.step || 30;
+        for (let k = -H; k < W + H; k += s) {
+          out += `<line x1="${k}" y1="0" x2="${k + H}" y2="${H}" stroke="${spec.c1}" stroke-width="3" />`;
+          out += `<line x1="${k + H}" y1="0" x2="${k}" y2="${H}" stroke="${spec.c1}" stroke-width="3" />`;
+        }
+        if (spec.dots === true) {
+          // Exact intersections of x - y = k1 and x + y = k2 (both multiples of s)
+          for (let k1 = -H; k1 < W + H; k1 += s) {
+            for (let k2 = 0; k2 < W + H; k2 += s) {
+              const ix = (k1 + k2) / 2;
+              const iy = (k2 - k1) / 2;
+              if (ix >= -10 && ix <= W + 10 && iy >= -10 && iy <= H + 10) {
+                out += `<circle cx="${ix}" cy="${iy}" r="4.5" fill="${spec.c2}" />`;
+              }
+            }
+          }
+        } else if (spec.dots === "center") {
+          for (let k1 = -H; k1 < W + H; k1 += s) {
+            for (let k2 = 0; k2 < W + H; k2 += s) {
+              const ix = (k1 + k2 + s) / 2;
+              const iy = (k2 - k1) / 2;
+              if (ix >= -10 && ix <= W + 10 && iy >= -10 && iy <= H + 10) {
+                out += `<circle cx="${ix}" cy="${iy}" r="4.5" fill="${spec.c2}" />`;
+              }
+            }
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_checker") {
+        const s = spec.step || 24, ph = spec.phase || 0;
+        for (let row = 0; row * s < H; row++) {
+          for (let col = 0; col * s < W; col++) {
+            if ((row + col + ph) % 2 === 0) {
+              out += `<rect x="${col*s}" y="${row*s}" width="${s}" height="${s}" fill="${spec.c1}" />`;
+            }
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_concentric_rect") {
+        // Center at (150, 100); if rendered as distractor corner, flip around cutout center (240, 150)
+        let inner = "";
+        const radii = [[130, 86, spec.c1], [108, 70, spec.c2], [86, 54, spec.c1], [64, 38, spec.c2], [42, 22, spec.c1]];
+        radii.forEach(([rx, ry, col]) => {
+          inner += `<rect x="${150-rx}" y="${100-ry}" width="${rx*2}" height="${ry*2}" fill="none" stroke="${col}" stroke-width="5.5" />`;
+        });
+        if (spec.corner === "tl") {
+          return out + `<g transform="translate(480,300) scale(-1,-1)">${inner}</g>`;
+        } else if (spec.corner === "bl") {
+          return out + `<g transform="translate(480,0) scale(-1,1)">${inner}</g>`;
+        }
+        return out + inner;
+      }
+
+      if (spec.kind === "a_concentric_circ") {
+        let inner = "";
+        const rs = [25, 48, 71, 94, 117, 140, 163];
+        rs.forEach((r, i) => {
+          const col = i % 2 === 0 ? spec.c1 : spec.c2;
+          inner += `<circle cx="150" cy="100" r="${r}" fill="none" stroke="${col}" stroke-width="5.5" />`;
+        });
+        if (spec.corner === "tl") {
+          return out + `<g transform="translate(480,300) scale(-1,-1)">${inner}</g>`;
+        } else if (spec.corner === "tr") {
+          return out + `<g transform="translate(0,300) scale(1,-1)">${inner}</g>`;
+        } else if (spec.corner === "bl") {
+          return out + `<g transform="translate(480,0) scale(-1,1)">${inner}</g>`;
+        }
+        return out + inner;
+      }
+
+      if (spec.kind === "a_plus_dot") {
+        const s = 30;
+        for (let row = 0; row * s < H; row++) {
+          for (let col = 0; col * s < W; col++) {
+            const cx = col * s + 15, cy = row * s + 15;
+            let sym = "plus";
+            if (spec.mode === "alt") sym = (row + col) % 2 === 0 ? "plus" : "dot";
+            else if (spec.mode === "alt_shift") sym = (row + col) % 2 === 1 ? "plus" : "dot";
+            else if (spec.mode === "all_plus") sym = "plus";
+            else if (spec.mode === "all_dot") sym = "dot";
+            else if (spec.mode === "x_dot") sym = (row + col) % 2 === 0 ? "x" : "dot";
+
+            if (sym === "plus") {
+              out += `<line x1="${cx-7}" y1="${cy}" x2="${cx+7}" y2="${cy}" stroke="${spec.c1}" stroke-width="4" stroke-linecap="round"/>`;
+              out += `<line x1="${cx}" y1="${cy-7}" x2="${cx}" y2="${cy+7}" stroke="${spec.c1}" stroke-width="4" stroke-linecap="round"/>`;
+            } else if (sym === "x") {
+              out += `<line x1="${cx-6}" y1="${cy-6}" x2="${cx+6}" y2="${cy+6}" stroke="${spec.c1}" stroke-width="4" stroke-linecap="round"/>`;
+              out += `<line x1="${cx+6}" y1="${cy-6}" x2="${cx-6}" y2="${cy+6}" stroke="${spec.c1}" stroke-width="4" stroke-linecap="round"/>`;
+            } else {
+              out += `<circle cx="${cx}" cy="${cy}" r="6.5" fill="${spec.c2}" />`;
+            }
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_woven") {
+        const bh = 22;
+        for (let row = 0; row * bh < H; row++) {
+          const col = spec.colors[row % spec.colors.length];
+          out += `<rect x="0" y="${row*bh}" width="${W}" height="${bh - 4}" fill="${col}" />`;
+        }
+        if (spec.vlines) {
+          for (let x = 18; x < W; x += 26) {
+            out += `<rect x="${x}" y="0" width="5" height="${H}" fill="#ffffff" opacity="0.92" />`;
+          }
+        }
+        return out;
+      }
+
+      if (spec.kind === "a_grow_dots") {
+        const cols = 9, rows = 6;
+        const dx = W / cols, dy = H / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cx = c * dx + dx / 2;
+            const cy = r * dy + dy / 2;
+            let rad = 3.2 + c * 0.95 + r * 1.1; // grows clearly toward bottom-right (~14.5px max)
+            if (spec.mode === "tiny") rad = 4;
+            else if (spec.mode === "medium") rad = 8;
+
+            if (spec.mode === "squares") {
+              out += `<rect x="${cx - rad}" y="${cy - rad}" width="${rad*2}" height="${rad*2}" rx="2" fill="${spec.c1}" />`;
+            } else if (spec.mode === "hollow") {
+              out += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="none" stroke="${spec.c1}" stroke-width="3.2" />`;
+            } else {
+              out += `<circle cx="${cx}" cy="${cy}" r="${rad}" fill="${spec.c1}" />`;
+            }
+          }
+        }
+        return out;
+      }
+
+      return out;
+    }
+
+    function renderAMain(spec) {
+      const inner = buildAPatternMarkup(spec);
+      return `<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <defs><clipPath id="mainClip"><rect x="0" y="0" width="300" height="200" rx="12"/></clipPath></defs>
+        <g clip-path="url(#mainClip)">
+          ${inner}
+          <rect x="190" y="110" width="100" height="80" rx="8" fill="#ffffff" stroke="#1e6f78" stroke-width="3" stroke-dasharray="6,4" />
+          <text x="240" y="160" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="30" font-weight="800" fill="#1e6f78">؟</text>
+        </g>
+        <rect x="1.5" y="1.5" width="297" height="197" rx="12" fill="none" stroke="#cbd5e1" stroke-width="3"/>
+      </svg>`;
+    }
+
+    function renderAOption(spec) {
+      const inner = buildAPatternMarkup(spec);
+      return `<svg viewBox="190 110 100 80" xmlns="http://www.w3.org/2000/svg">
+        ${inner}
+        <rect x="191" y="111" width="98" height="78" fill="none" stroke="#cbd5e1" stroke-width="2"/>
+      </svg>`;
+    }
+
+    // =========================================================
+    // SVG RENDERER FOR DISCRETE CELLS (Series Ab 2x2 & B 3x3)
+    // Each cell coordinate system: 0..100 x 0..100
+    // =========================================================
+    function drawPrimitive(s, cx, cy, r, fill, stroke, sw) {
+      const st = stroke ? `stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round"` : "";
+      if (s === "circle") {
+        return `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" ${st} />`;
+      }
+      if (s === "square") {
+        return `<rect x="${cx-r}" y="${cy-r}" width="${r*2}" height="${r*2}" rx="${Math.max(2, r*0.14)}" fill="${fill}" ${st} />`;
+      }
+      if (s === "triangle") {
+        const p1 = `${cx},${cy - r*1.08}`;
+        const p2 = `${cx + r*1.05},${cy + r*0.88}`;
+        const p3 = `${cx - r*1.05},${cy + r*0.88}`;
+        return `<polygon points="${p1} ${p2} ${p3}" fill="${fill}" ${st} />`;
+      }
+      if (s === "diamond") {
+        const pts = `${cx},${cy-r*1.12} ${cx+r*0.95},${cy} ${cx},${cy+r*1.12} ${cx-r*0.95},${cy}`;
+        return `<polygon points="${pts}" fill="${fill}" ${st} />`;
+      }
+      if (s === "hex") {
+        let pts = [];
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 6;
+          pts.push(`${(cx + r*1.05*Math.cos(a)).toFixed(1)},${(cy + r*1.05*Math.sin(a)).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" ${st} />`;
+      }
+      if (s === "star") {
+        let pts = [];
+        for (let i = 0; i < 10; i++) {
+          const rad = i % 2 === 0 ? r * 1.12 : r * 0.48;
+          const a = (Math.PI / 5) * i - Math.PI / 2;
+          pts.push(`${(cx + rad*Math.cos(a)).toFixed(1)},${(cy + rad*Math.sin(a)).toFixed(1)}`);
+        }
+        return `<polygon points="${pts.join(' ')}" fill="${fill}" ${st} />`;
+      }
+      if (s === "cross") {
+        const t = r * 0.36;
+        const pts = [
+          `${cx-t},${cy-r}`, `${cx+t},${cy-r}`, `${cx+t},${cy-t}`,
+          `${cx+r},${cy-t}`, `${cx+r},${cy+t}`, `${cx+t},${cy+t}`,
+          `${cx+t},${cy+r}`, `${cx-t},${cy+r}`, `${cx-t},${cy+t}`,
+          `${cx-r},${cy+t}`, `${cx-r},${cy-t}`, `${cx-t},${cy-t}`
+        ].join(" ");
+        return `<polygon points="${pts}" fill="${fill}" ${st} />`;
+      }
+      return "";
+    }
+
+    function renderCellContent(cell) {
+      if (cell.shape === "basic") {
+        const rMap = { sm: 15, md: 24, lg: 33 };
+        const r = rMap[cell.size || "lg"];
+        if (cell.fill === "hollow") {
+          return drawPrimitive(cell.s, 50, 50, r, "none", cell.c, 6);
+        }
+        if (cell.fill === "hollow_dot") {
+          return drawPrimitive(cell.s, 50, 50, r, "none", cell.c, 5.5) +
+                 `<circle cx="50" cy="50" r="${Math.max(5, r*0.26)}" fill="${cell.dc || cell.c}" />`;
+        }
+        return drawPrimitive(cell.s, 50, 50, r, cell.c, null, 0);
+      }
+
+      if (cell.shape === "nested") {
+        return drawPrimitive(cell.outer, 50, 50, 36, cell.oc, null, 0) +
+               drawPrimitive(cell.inner, 50, 50, 17, cell.ic, null, 0);
+      }
+
+      if (cell.shape === "nested_sym") {
+        let out = drawPrimitive(cell.outer, 50, 50, 35, "none", cell.c, 6);
+        if (cell.inner === "dot") {
+          out += `<circle cx="50" cy="50" r="10" fill="${cell.c}" />`;
+        } else if (cell.inner === "plus") {
+          out += `<line x1="37" y1="50" x2="63" y2="50" stroke="${cell.c}" stroke-width="6" stroke-linecap="round"/>` +
+                 `<line x1="50" y1="37" x2="50" y2="63" stroke="${cell.c}" stroke-width="6" stroke-linecap="round"/>`;
+        } else if (cell.inner === "tri") {
+          out += drawPrimitive("triangle", 50, 52, 13, cell.c, null, 0);
+        }
+        return out;
+      }
+
+      if (cell.shape === "arrow") {
+        return `<g transform="rotate(${cell.angle}, 50, 50)">
+          <polygon points="50,14 78,46 61,46 61,84 39,84 39,46 22,46" fill="${cell.c}" />
+        </g>`;
+      }
+
+      if (cell.shape === "qarc") {
+        // Quarter of concentric target circle
+        // tl: center at (100,100), tr: (0,100), bl: (100,0), br: (0,0)
+        const centers = { tl: [100, 100], tr: [0, 100], bl: [100, 0], br: [0, 0] };
+        const [cx, cy] = centers[cell.quad];
+        const uid = "qa_" + Math.random().toString(36).slice(2, 8);
+        return `<defs><clipPath id="${uid}"><rect x="4" y="4" width="92" height="92" rx="6"/></clipPath></defs>
+          <g clip-path="url(#${uid})">
+            <circle cx="${cx}" cy="${cy}" r="82" fill="none" stroke="${cell.c1}" stroke-width="11" />
+            <circle cx="${cx}" cy="${cy}" r="54" fill="none" stroke="${cell.c2}" stroke-width="11" />
+            <circle cx="${cx}" cy="${cy}" r="26" fill="${cell.c1}" />
+          </g>`;
+      }
+
+      if (cell.shape === "qwedge") {
+        // 4 cells together form a giant central diamond
+        const polys = {
+          tl: "100,14 100,100 14,100",
+          tr: "0,14 86,100 0,100",
+          bl: "14,0 100,0 100,86",
+          br: "0,0 86,0 0,86",
+          br_inv: "100,100 14,100 100,14"
+        };
+        const innerPolys = {
+          tl: "100,48 100,100 48,100",
+          tr: "0,48 52,100 0,100",
+          bl: "48,0 100,0 100,52",
+          br: "0,0 52,0 0,52",
+          br_inv: "100,100 48,100 100,48"
+        };
+        const uid = "qw_" + Math.random().toString(36).slice(2, 8);
+        return `<defs><clipPath id="${uid}"><rect x="4" y="4" width="92" height="92" rx="6"/></clipPath></defs>
+          <g clip-path="url(#${uid})">
+            <polygon points="${polys[cell.quad]}" fill="${cell.c1}" />
+            <polygon points="${innerPolys[cell.quad]}" fill="${cell.c2}" />
+          </g>`;
+      }
+
+      if (cell.shape === "half") {
+        const uid = "hf_" + Math.random().toString(36).slice(2, 8);
+        let clipShape = cell.s === "circle"
+          ? `<circle cx="50" cy="50" r="35"/>`
+          : `<rect x="15" y="15" width="70" height="70" rx="6"/>`;
+        const rects = {
+          left: `<rect x="0" y="0" width="50" height="100" fill="${cell.c}"/>`,
+          right: `<rect x="50" y="0" width="50" height="100" fill="${cell.c}"/>`,
+          top: `<rect x="0" y="0" width="100" height="50" fill="${cell.c}"/>`,
+          bottom: `<rect x="0" y="50" width="100" height="50" fill="${cell.c}"/>`
+        };
+        const outline = cell.s === "circle"
+          ? `<circle cx="50" cy="50" r="35" fill="none" stroke="${cell.c}" stroke-width="5.5"/>`
+          : `<rect x="15" y="15" width="70" height="70" rx="6" fill="none" stroke="${cell.c}" stroke-width="5.5"/>`;
+        return `<defs><clipPath id="${uid}">${clipShape}</clipPath></defs>
+          <g clip-path="url(#${uid})">
+            <rect x="0" y="0" width="100" height="100" fill="#ffffff"/>
+            ${rects[cell.side]}
+          </g>
+          ${outline}`;
+      }
+
+      if (cell.shape === "count") {
+        const layouts = {
+          1: [[50, 50]],
+          2: [[31, 50], [69, 50]],
+          3: [[24, 65], [50, 32], [76, 65]],
+          4: [[32, 32], [68, 32], [32, 68], [68, 68]],
+          5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+          6: [[28, 25], [72, 25], [28, 50], [72, 50], [28, 75], [72, 75]]
+        };
+        const pts = layouts[cell.n] || [[50,50]];
+        const r = cell.n >= 5 ? 10.5 : (cell.n >= 3 ? 12.5 : 15);
+        return pts.map(([x, y]) => drawPrimitive(cell.s, x, y, r, cell.c, null, 0)).join("");
+      }
+
+      if (cell.shape === "super") {
+        let out = "";
+        cell.parts.forEach(p => {
+          if (p === "h") out += `<line x1="16" y1="50" x2="84" y2="50" stroke="${cell.c}" stroke-width="6.5" stroke-linecap="round"/>`;
+          if (p === "v") out += `<line x1="50" y1="16" x2="50" y2="84" stroke="${cell.c}" stroke-width="6.5" stroke-linecap="round"/>`;
+          if (p === "circ") out += `<circle cx="50" cy="50" r="33" fill="none" stroke="${cell.c}" stroke-width="6.5"/>`;
+          if (p === "sq") out += `<rect x="18" y="18" width="64" height="64" rx="5" fill="none" stroke="${cell.c}" stroke-width="6.5"/>`;
+          if (p === "x") {
+            out += `<line x1="20" y1="20" x2="80" y2="80" stroke="${cell.c}" stroke-width="6" stroke-linecap="round"/>`;
+            out += `<line x1="80" y1="20" x2="20" y2="80" stroke="${cell.c}" stroke-width="6" stroke-linecap="round"/>`;
+          }
+        });
+        return out;
+      }
+
+      if (cell.shape === "gridpos") {
+        const coords = {
+          0: [31, 31],
+          1: [69, 31],
+          2: [69, 69],
+          3: [31, 69],
+          4: [50, 50]
+        };
+        const [cx, cy] = coords[cell.pos];
+        return `<rect x="14" y="14" width="72" height="72" rx="6" fill="#ffffff" stroke="#64748b" stroke-width="3.5"/>
+          <line x1="50" y1="14" x2="50" y2="86" stroke="#94a3b8" stroke-width="2.5"/>
+          <line x1="14" y1="50" x2="86" y2="50" stroke="#94a3b8" stroke-width="2.5"/>
+          <circle cx="${cx}" cy="${cy}" r="11" fill="${cell.c}" />`;
+      }
+
+      return "";
+    }
+
+    function renderGridMain(item) {
+      const dim = item.type === "2x2" ? 2 : 3;
+      const cellSz = 100;
+      const gap = 10;
+      const pad = 12;
+      const total = pad * 2 + dim * cellSz + (dim - 1) * gap;
+      let svg = `<svg viewBox="0 0 ${total} ${total}" xmlns="http://www.w3.org/2000/svg">`;
+      svg += `<rect x="1.5" y="1.5" width="${total-3}" height="${total-3}" rx="16" fill="${item.bg}" stroke="#cbd5e1" stroke-width="3"/>`;
+
+      let idx = 0;
+      for (let r = 0; r < dim; r++) {
+        for (let c = 0; c < dim; c++) {
+          const x = pad + c * (cellSz + gap);
+          const y = pad + r * (cellSz + gap);
+          const isMissing = (r === dim - 1 && c === dim - 1);
+          if (isMissing) {
+            svg += `<rect x="${x}" y="${y}" width="${cellSz}" height="${cellSz}" rx="10" fill="#ffffff" stroke="#1e6f78" stroke-width="3.5" stroke-dasharray="7,4"/>`;
+            svg += `<text x="${x + 50}" y="${y + 62}" text-anchor="middle" font-family="Vazirmatn, Tahoma, sans-serif" font-size="38" font-weight="800" fill="#1e6f78">؟</text>`;
+          } else {
+            svg += `<rect x="${x}" y="${y}" width="${cellSz}" height="${cellSz}" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>`;
+            svg += `<g transform="translate(${x},${y})">${renderCellContent(item.cells[idx])}</g>`;
+            idx++;
+          }
+        }
+      }
+      svg += `</svg>`;
+      return svg;
+    }
+
+    function renderCellOption(cell) {
+      return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2" y="2" width="96" height="96" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+        ${renderCellContent(cell)}
+      </svg>`;
+    }
+
+    function renderMain(item) {
+      return item.type === "A" ? renderAMain(item.main) : renderGridMain(item);
+    }
+
+    function renderOption(item, opt) {
+      return item.type === "A" ? renderAOption(opt) : renderCellOption(opt);
+    }
+
+    // =========================================================
+    // PRACTICE SCREEN LOGIC
+    // =========================================================
+    function clearIntroError() {
+      document.getElementById("intro-error").textContent = "";
+      document.getElementById("child-name").classList.remove("input-error");
+      document.getElementById("child-age").classList.remove("input-error");
+    }
+
+    function startPractice() {
+      const nameInput = document.getElementById("child-name");
+      const ageSelect = document.getElementById("child-age");
+      const errBox = document.getElementById("intro-error");
+      const childName = nameInput.value.trim();
+      const childAge = ageSelect.value;
+
+      nameInput.classList.remove("input-error");
+      ageSelect.classList.remove("input-error");
+
+      if (!childName && !childAge) {
+        nameInput.classList.add("input-error");
+        ageSelect.classList.add("input-error");
+        errBox.textContent = "لطفاً پیش از شروع، نام و سن فرزندتان را وارد کنید.";
+        nameInput.focus();
+        return;
+      }
+      if (!childName) {
+        nameInput.classList.add("input-error");
+        errBox.textContent = "لطفاً نام فرزندتان را وارد کنید.";
+        nameInput.focus();
+        return;
+      }
+      if (!childAge) {
+        ageSelect.classList.add("input-error");
+        errBox.textContent = "لطفاً سن دقیق فرزندتان (۷ تا ۱۱ سال) را انتخاب کنید.";
+        ageSelect.focus();
+        return;
+      }
+
+      errBox.textContent = "";
+      const p = TEST_DATA.practice;
+      document.getElementById("practice-stage").innerHTML = renderMain(p);
+      const container = document.getElementById("practice-options");
+      container.innerHTML = "";
+      document.getElementById("practice-feedback").textContent = "";
+      document.getElementById("practice-feedback").className = "feedback-box";
+      const startBtn = document.getElementById("start-main-btn");
+      startBtn.disabled = true;
+      startBtn.style.opacity = "0.5";
+      startBtn.style.cursor = "not-allowed";
+
+      p.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card";
+        btn.innerHTML = `<span class="opt-num">${toFa(i + 1)}</span>${renderOption(p, opt)}`;
+        btn.onclick = () => checkPractice(i, btn);
+        container.appendChild(btn);
+      });
+
+      showScreen("practice-screen");
+    }
+
+    function checkPractice(i, btnEl) {
+      const p = TEST_DATA.practice;
+      const fb = document.getElementById("practice-feedback");
+      document.querySelectorAll("#practice-options .opt-card").forEach(c => {
+        c.classList.remove("practice-ok", "practice-try");
+      });
+
+      if (i === p.answer) {
+        btnEl.classList.add("practice-ok");
+        fb.className = "feedback-box ok";
+        fb.textContent = "آفرین کارآگاه! 🎉 دقیقاً همین تکه خط‌های سبز و نارنجی را ادامه می‌دهد. حالا آماده‌ای بریم سراغ معماهای اصلی!";
+        const startBtn = document.getElementById("start-main-btn");
+        startBtn.disabled = false;
+        startBtn.style.opacity = "1";
+        startBtn.style.cursor = "pointer";
+      } else {
+        btnEl.classList.add("practice-try");
+        fb.className = "feedback-box hint";
+        fb.textContent = "نزدیک بود! یک بار دیگر به جهت خط‌ها و رنگ‌های طرح بالا نگاه کن و دوباره امتحان کن.";
+      }
+    }
+
+    // =========================================================
+    // MAIN TEST LOGIC (NO RIGHT/WRONG FEEDBACK, NO TIMER SHOWN)
+    // =========================================================
+    function startMainTest() {
+      currentIndex = 0;
+      answers = new Array(TEST_DATA.items.length).fill(null);
+      startTimeMs = Date.now();
+      renderCurrentItem();
+      showScreen("quiz-screen");
+    }
+
+    function renderCurrentItem() {
+      const item = TEST_DATA.items[currentIndex];
+      const total = TEST_DATA.items.length;
+      const num = currentIndex + 1;
+      const pct = Math.round((num / total) * 100);
+
+      document.getElementById("series-pill").textContent = item.code;
+      document.getElementById("progress-text").textContent = `معمای ${toFa(num)} از ${toFa(total)}`;
+      document.getElementById("progress-fill").style.width = `${pct}%`;
+      document.getElementById("quiz-prompt").textContent =
+        item.type === "A"
+          ? "کدام تکه دقیقاً جای خالیِ طرح رنگی را کامل می‌کند؟"
+          : "با دقت به الگوی شکل‌ها نگاه کن؛ کدام گزینه جای علامت سؤال (؟) قرار می‌گیرد؟";
+
+      document.getElementById("quiz-stage").innerHTML = renderMain(item);
+      document.getElementById("quiz-error").textContent = "";
+
+      const optContainer = document.getElementById("quiz-options");
+      optContainer.innerHTML = "";
+      item.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "opt-card" + (answers[currentIndex] === i ? " selected" : "");
+        btn.innerHTML = `<span class="opt-num">${toFa(i + 1)}</span>${renderOption(item, opt)}`;
+        btn.onclick = () => selectAnswer(i);
+        optContainer.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").style.visibility = currentIndex === 0 ? "hidden" : "visible";
+      document.getElementById("next-btn").textContent =
+        currentIndex === total - 1 ? "پایان معماها 🎉" : "معمای بعدی ◀";
+    }
+
+    function selectAnswer(optIndex) {
+      answers[currentIndex] = optIndex;
+      document.getElementById("quiz-error").textContent = "";
+      document.querySelectorAll("#quiz-options .opt-card").forEach((el, idx) => {
+        el.classList.toggle("selected", idx === optIndex);
+      });
+    }
+
+    function prevItem() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderCurrentItem();
+      }
+    }
+
+    function nextItem() {
+      if (answers[currentIndex] === null) {
+        document.getElementById("quiz-error").textContent = "اول یکی از ۶ تکه را انتخاب کن، بعد بریم معمای بعدی!";
+        return;
+      }
+
+      if (currentIndex === 11) {
+        pendingNextIndex = 12;
+        document.getElementById("break-title").textContent = "آفرین کارآگاه! سری اول تمام شد! 🌟";
+        document.getElementById("break-text").textContent = "خیلی عالی پیش رفتی! اگر دوست داری یک نفس عمیق بکش و بعد بریم سراغ سری دوم (معماهای چهارتایی).";
+        showScreen("break-screen");
+        return;
+      }
+
+      if (currentIndex === 23) {
+        pendingNextIndex = 24;
+        document.getElementById("break-title").textContent = "عالی بود! سری دوم هم تمام شد! 🚀";
+        document.getElementById("break-text").textContent = "فقط ۱۲ معمای آخر (سری سوم) باقی مونده! هر وقت آماده بودی بزن بریم سراغ مرحله آخر.";
+        showScreen("break-screen");
+        return;
+      }
+
+      if (currentIndex < TEST_DATA.items.length - 1) {
+        currentIndex++;
+        renderCurrentItem();
+      } else {
+        elapsedMinutes = Math.max(1, Math.round((Date.now() - startTimeMs) / 60000));
+        showScreen("kid-finish-screen");
+      }
+    }
+
+    function continueAfterBreak() {
+      currentIndex = pendingNextIndex;
+      renderCurrentItem();
+      showScreen("quiz-screen");
+    }
+
+    // =========================================================
+    // PARENT REPORT & AGE-AWARE EDUCATIONAL SCREENING
+    // =========================================================
+    function openParentReport() {
+      const childName = document.getElementById("child-name").value.trim();
+      const age = Number(document.getElementById("child-age").value);
+
+      let scoreA = 0, scoreAb = 0, scoreB = 0;
+      const detailsHtml = [];
+
+      TEST_DATA.items.forEach((item, idx) => {
+        const hit = answers[idx] === item.answer;
+        if (hit) {
+          if (item.series === "A") scoreA++;
+          else if (item.series === "Ab") scoreAb++;
+          else scoreB++;
+        }
+        detailsHtml.push(
+          `<div class="detail-cell ${hit ? 'hit' : 'miss'}">${item.id}: ${hit ? '✓' : '✗'}</div>`
+        );
+      });
+
+      const total = scoreA + scoreAb + scoreB;
+
+      // Gentle age-aware educational screening bands (NOT clinical IQ norms!)
+      const thresholds = {
+        7:  { high: 27, good: 20, avg: 13 },
+        8:  { high: 29, good: 22, avg: 15 },
+        9:  { high: 30, good: 24, avg: 17 },
+        10: { high: 32, good: 26, avg: 19 },
+        11: { high: 33, good: 28, avg: 21 }
+      }[age] || { high: 30, good: 24, avg: 17 };
+
+      let levelTitle = "";
+      let interpHtml = "";
+
+      if (total >= thresholds.high) {
+        levelTitle = "🌟 سطح درخشان در الگویابی و استدلال غیرکلامی";
+        interpHtml = `<h2>تفسیر آموزشی این نتیجه</h2>
+          <p>عملکرد فرزندتان در کشف الگوهای بصری، درک روابط فضایی و استدلال منطقی غیرکلامی <strong>بسیار برجسته و بالاتر از انتظار معمولِ سن ${toFa(age)} سالگی</strong> بوده است. این نتیجه یک سرنخ بسیار قوی در کنار پرسشنامه MIDAS و بازی‌های هفته دوم برای درخشش هوش <strong>منطقی-ریاضی و دیداری-فضایی</strong> است.</p>`;
+      } else if (total >= thresholds.good) {
+        levelTitle = "✨ سطح قوی و بالاتر از میانگین انتظاری سن";
+        interpHtml = `<h2>تفسیر آموزشی این نتیجه</h2>
+          <p>فرزندتان در تشخیص الگوها و تحلیل روابط تصویری عملکرد <strong>قوی و بسیار خوبی</strong> نشان داده است. با فراهم کردن بازی‌های فکری بدون استرس (مثل سودوکو، تانگرام، شطرنج یا ساخت‌وساز بدون الگو) این توانمندی به‌خوبی شکوفا می‌شود.</p>`;
+      } else if (total >= thresholds.avg) {
+        levelTitle = "✅ سطح متعادل و متناسب با سن";
+        interpHtml = `<h2>تفسیر آموزشی این نتیجه</h2>
+          <p>عملکرد فرزندتان در محدوده <strong>متعادل و طبیعیِ سن ${toFa(age)} سالگی</strong> قرار دارد. یادتان باشد استدلال تصویری تنها بخشی از دنیای هوش‌های هشت‌گانه است؛ حتماً این نتیجه را در کنار نمرات MIDAS و اشتیاق عملی کودک در بازی‌های هفته‌های ۲ تا ۴ تحلیل کنید.</p>`;
+      } else {
+        levelTitle = "🔎 نیازمند بررسی شرایط اجرا یا تقویت تدریجی";
+        interpHtml = `<h2>تفسیر آموزشی این نتیجه</h2>
+          <p>نمره ثبت‌شده پایین‌تر از میانگین انتظاری سن ${toFa(age)} سالگی است. <strong>پیش از هر نتیجه‌گیری نگران‌کننده</strong>، بررسی کنید آیا کودک در حین اجرا خسته، بی‌حوصله یا عجول نبوده و پاسخ‌ها را تصادفی انتخاب نکرده است؟ همچنین ممکن است نقاط قوت اصلی او در هوش‌های دیگری (مانند کلامی، حرکتی، اجتماعی یا موسیقایی) باشد. در صورت مشاهده دشواری مداوم در یادگیری، ارزیابی حضوری توسط روانشناس کودک بهترین مرجع است.</p>`;
+      }
+
+      document.getElementById("report-level").textContent = levelTitle;
+      document.getElementById("metric-name").textContent = `نام فرزند: ${childName}`;
+      document.getElementById("metric-age").textContent = `سن: ${toFa(age)} سال`;
+      document.getElementById("metric-total").textContent = `نمره خام کل: ${toFa(total)} از ۳۶`;
+      document.getElementById("metric-time").textContent = `زمان اجرا: حدود ${toFa(elapsedMinutes)} دقیقه`;
+      document.getElementById("report-interpretation").innerHTML = interpHtml;
+
+      const breakdownData = [
+        { name: "سری اول (A) — دقت دیداری و تکمیل الگو", sub: "تمرکز بر تشخیص پیوستگی رنگ، خط و الگوی بصری", score: scoreA },
+        { name: "سری دوم (Ab) — تقارن و روابط فضایی", sub: "تمرکز بر قرینه‌سازی، مقایسه و قیاس تصویری ۲×۲", score: scoreAb },
+        { name: "سری سوم (B) — استدلال منطقی و کشف قانون", sub: "تمرکز بر تفکر تحلیلی چندمتغیره در ماتریس ۳×۳", score: scoreB }
+      ];
+
+      document.getElementById("series-breakdown").innerHTML = breakdownData.map(s => {
+        const pct = Math.round((s.score / 12) * 100);
+        return `<div class="series-item">
+          <div class="series-row">
+            <span>${s.name}</span>
+            <span class="score-pill">${toFa(s.score)} از ۱۲</span>
+          </div>
+          <div class="series-sub">${s.sub}</div>
+          <div class="bar-bg"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      }).join("");
+
+      // Practical tailored tip based on weakest/strongest series
+      let tipText = "";
+      if (scoreB >= 9) {
+        tipText = "عملکرد فرزندتان در <strong>سری سوم (ماتریس‌های منطقی ۳×۳)</strong> چشمگیر است! در خانه با چالش‌های سودوکوی ۴×۴ و ۶×۶، بازی‌های استراتژیک و گفت‌وگوهای علت‌ومعلولی این موتور تحلیلی را زنده نگه دارید.";
+      } else if (scoreAb < scoreA - 2) {
+        tipText = "فرزندتان در الگویابی ساده (سری اول) خوب عمل کرده اما در <strong>قرینه‌سازی و روابط فضایی (سری دوم)</strong> نیاز به تمرین بازی‌محور دارد. تمرین‌های تانگرام بدون الگو، پازل و «نمای پرنده» از همین هفته برایش عالی است.";
+      } else if (scoreB < scoreAb - 2) {
+        tipText = "دید بصری فرزندتان در سری اول و دوم خوب است، اما در <strong>کشف هم‌زمان چند قانون (سری سوم)</strong> کمی به چالش خورده است (که در سنین ۷ تا ۹ سال بسیار طبیعی است). بازی سودوکوی ۴×۴ دست‌کشیده و دسته‌بندی‌های چندویژگی کمک زیادی می‌کند.";
+      } else {
+        tipText = "توازن خوبی بین دقت دیداری، درک فضایی و استدلال منطقی فرزندتان دیده می‌شود. حالا این گزارش را کنار نتایج <strong>بخش اول MIDAS</strong> و یادداشت‌های <strong>۳ بازی مشاهده‌ای هفته دوم</strong> بگذارید تا تصویر کامل هوش‌های شناختی روشن شود.";
+      }
+      document.getElementById("report-tip").innerHTML = `<h2>💡 پیشنهاد کاربردی برای هفته دوم</h2><p>${tipText}</p>`;
+      document.getElementById("detail-grid").innerHTML = detailsHtml.join("");
+
+      // Build copyable text for admin
+      const lines = [
+        "🧩 گزارش آزمون ماتریس‌های پیشرونده رنگی (هفته دوم | ویژه ۷–۱۱ سال)",
+        `👤 نام فرزند: ${childName}`,
+        `🎂 سن: ${toFa(age)} سال`,
+        `⏱️ مدت اجرا: حدود ${toFa(elapsedMinutes)} دقیقه`,
+        "— — — — —",
+        `✅ نمره خام کل: ${toFa(total)} از ۳۶`,
+        `• سری اول (دقت دیداری و الگو): ${toFa(scoreA)} از ۱۲`,
+        `• سری دوم (تقارن و روابط فضایی): ${toFa(scoreAb)} از ۱۲`,
+        `• سری سوم (استدلال منطقی ۳×۳): ${toFa(scoreB)} از ۱۲`,
+        "— — — — —",
+        `📊 سطح غربالگری آموزشی: ${levelTitle}`,
+        "(غربالگری آموزشی خانگی — غیرکلینیکی)"
+      ].filter(Boolean);
+
+      lastReportText = lines.join("\n");
+      document.getElementById("copy-feedback").textContent = "";
+      showScreen("report-screen");
+    }
+
+    function copyReport() {
+      const fb = document.getElementById("copy-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastReportText).then(() => {
+          fb.textContent = "✅ متن گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» ارسال کنید.";
+        }).catch(() => fallbackCopy(fb));
+      } else {
+        fallbackCopy(fb);
+      }
+    }
+
+    function fallbackCopy(fb) {
+      const ta = document.createElement("textarea");
+      ta.value = lastReportText;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        fb.textContent = "✅ متن گزارش کپی شد! حالا می‌توانید برای ادمین کانال «آینده من» ارسال کنید.";
+      } catch (e) {
+        fb.textContent = "لطفاً از همین صفحه اسکرین‌شات بگیرید و برای ادمین ارسال کنید.";
+      }
+      document.body.removeChild(ta);
+    }
+
+    function restartAll() {
+      answers = new Array(TEST_DATA.items.length).fill(null);
+      currentIndex = 0;
+      showScreen("intro-screen");
+    }
+  </script>
+</body>
+</html>
